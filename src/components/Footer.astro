@@ -79,6 +79,6 @@ const domain = new URL(SITE.url).hostname;
 
   .legal { position: relative; z-index: 2; margin: 0 var(--gutter); padding: 24px 0 32px; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; letter-spacing: 0.1em; }
   .legal-links { display: flex; gap: 10px; white-space: nowrap; }
-  @media (max-width: 760px) { .wordmark span { font-size: 18.6vw; } }
+  @media (max-width: 760px) { .wordmark :global(.wordmark-logo) { width: 15vw; } .wordmark span { font-size: 18vw; } }
   @media (prefers-reduced-motion: reduce) { .status-dot span { animation: none; } }
 </style>

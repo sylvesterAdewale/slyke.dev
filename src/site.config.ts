@@ -18,10 +18,10 @@ export const SITE = {
   location: 'Remote · working worldwide',
   replyTime: 'Replies within 1 business day',
   socials: {
-    x: 'https://x.com/', // ← add your handles (also feeds JSON-LD sameAs)
-    linkedin: 'https://www.linkedin.com/',
-    dribbble: 'https://dribbble.com/',
-    github: 'https://github.com/',
+    x: 'https://x.com/xau_slyke', // ← add your handles (also feeds JSON-LD sameAs)
+    linkedin: 'https://www.linkedin.com/in/adewale-sylvester-537458282/',
+    dribbble: 'https://dribbble.com/sylvesterAdewale',
+    github: 'https://github.com/sylvesterAdewale',
   },
   /** Optional: set to a form endpoint (Formspree, Basin, etc). Empty = mailto fallback. */
   formEndpoint: '',
@@ -70,7 +70,7 @@ export const STACK = [
   'Supabase',
   'PostgreSQL',
   'Rive',
-  'Lottie',
+  'Jitter',
   'After Effects',
 ];
 

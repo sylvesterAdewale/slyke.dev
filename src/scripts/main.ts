@@ -60,6 +60,37 @@ const footHost = document.querySelector<HTMLElement>('[data-foot-host]');
 const footCanvas = document.querySelector<HTMLCanvasElement>('[data-foot-canvas]');
 if (footHost && footCanvas) initFootHeat(footHost, footCanvas);
 
+/* ── theme toggle: dark default, choice persisted, circular reveal where supported ── */
+const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+const themeMeta = document.querySelector<HTMLMetaElement>('meta[data-theme-color]');
+const syncTheme = () => {
+  const light = root.dataset.theme === 'light';
+  themeBtn?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  themeBtn?.setAttribute('aria-pressed', String(light));
+  themeMeta?.setAttribute('content', light ? '#f6f6f3' : '#121212');
+};
+syncTheme();
+themeBtn?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const apply = () => {
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    syncTheme();
+    dispatchEvent(new CustomEvent('themechange', { detail: next }));
+  };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+  if (still || !doc.startViewTransition) return apply();
+  const b = themeBtn.getBoundingClientRect();
+  const x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  doc.startViewTransition(apply).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+    );
+  });
+});
+
 /* ── header: hide on scroll down, burger drawer ── */
 const header = document.querySelector<HTMLElement>('[data-header]');
 if (header) {
