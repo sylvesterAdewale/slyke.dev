@@ -1,0 +1,84 @@
+---
+import Logo from './Logo.astro';
+import { NAV, SERVICES, SITE } from '../site.config';
+const year = new Date().getFullYear();
+const socials = Object.entries(SITE.socials);
+const domain = new URL(SITE.url).hostname;
+---
+
+<footer class="footer">
+  <div class="top">
+    <div class="about">
+      <a href="/" class="brand"><Logo size={28} /> {SITE.name}</a>
+      <p class="tagline">{SITE.tagline} Senior design and code, from first sketch to production.</p>
+      <span class="mono status"><span class="status-dot"><span></span></span>{SITE.availability}</span>
+    </div>
+    <div class="columns">
+      <nav class="column" aria-label="Services">
+        <span class="mono heading">Services</span>
+        <div class="links">{SERVICES.map((s) => <a href={`/#${s.slug}`}>{s.title}</a>)}</div>
+      </nav>
+      <nav class="column" aria-label="Studio">
+        <span class="mono heading">Studio</span>
+        <div class="links">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</div>
+      </nav>
+      <div class="column">
+        <span class="mono heading">Contact</span>
+        <div class="links">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.bookingUrl}>Book a call</a>
+          <span class="note">{SITE.location}<br />{SITE.replyTime}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heat" data-foot-host>
+    <canvas data-foot-canvas aria-hidden="true"></canvas>
+    <div class="wordmark" aria-hidden="true">
+      <Logo mono class="wordmark-logo" />
+      <span>{domain}</span>
+    </div>
+  </div>
+
+  <div class="legal mono">
+    <span>© {year} {SITE.name}. All rights reserved.</span>
+    <span class="legal-links">
+      {socials.map(([k, v], i) => <>{i > 0 && <span aria-hidden="true">·</span>}<a href={v} rel="me noopener" target="_blank">{k}</a></>)}
+    </span>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); }
+  .top { padding: clamp(72px, 8vw, 120px) var(--gutter) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 48px; }
+  .about { display: flex; flex-direction: column; gap: 24px; max-width: 440px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 600; letter-spacing: -0.05em; }
+  .tagline { color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+  .status { display: flex; align-items: center; gap: 10px; letter-spacing: 0.1em; color: var(--soft); }
+  .status-dot { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--accent); border-radius: 50%; }
+  .status-dot span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 1.4s step-end infinite; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 40px; }
+  .column { display: flex; flex-direction: column; gap: 22px; }
+  .heading { letter-spacing: 0.1em; }
+  .links { display: flex; flex-direction: column; gap: 14px; }
+  .links a { color: var(--nav); font-size: 17px; }
+  .links a:hover, .legal a:hover { color: var(--ink); }
+  .note { color: var(--muted); font-size: 14px; line-height: 1.5; text-wrap: balance; }
+
+  /* the canvas only shows through the white letters (darken blend over --bg) */
+  .heat { position: relative; isolation: isolate; overflow: hidden; cursor: crosshair; }
+  .heat canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .wordmark {
+    position: relative; z-index: 1; display: flex; align-items: flex-end; gap: clamp(12px, 2.4vw, 40px);
+    padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(28px, 3vw, 48px);
+    background: var(--bg); mix-blend-mode: var(--heat-blend); pointer-events: none; overflow: hidden; color: var(--heat-ink);
+  }
+  .wordmark :global(.wordmark-logo) { flex-shrink: 0; width: clamp(56px, 12.4vw, 270px); height: auto; }
+  .wordmark span { flex: 1; min-width: 0; font-size: clamp(48px, 20vw, 448px); font-weight: 500; letter-spacing: -0.065em; line-height: 0.74; white-space: nowrap; color: var(--heat-ink); }
+
+  .legal { position: relative; z-index: 2; margin: 0 var(--gutter); padding: 24px 0 32px; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; letter-spacing: 0.1em; }
+  .legal-links { display: flex; gap: 10px; white-space: nowrap; }
+  @media (max-width: 760px) { .wordmark span { font-size: 18.6vw; } }
+  @media (prefers-reduced-motion: reduce) { .status-dot span { animation: none; } }
+</style>

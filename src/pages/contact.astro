@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+import { breadcrumbs } from '../lib/schema';
+
+const types = ['Product UI/UX', 'Landing page', 'Website', 'Engineering', 'Branding'];
+const budgets = ['< $10k', '$10–25k', '$25–60k', '$60k+'];
+const timing = ['ASAP', 'This quarter', 'Just exploring'];
+const action = SITE.formEndpoint || `mailto:${SITE.email}`;
+---
+
+<Base
+  title="Start a project"
+  description={`Tell Slyke what you're building. Get a scope, timeline and quote within one business day. Email ${SITE.email}.`}
+  jsonLd={[
+    breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+    { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Start a project', url: new URL('/contact', SITE.url).href, about: { '@id': `${SITE.url}/#org` } },
+  ]}
+>
+  <section class="wrap contact">
+    <div class="side">
+      <p class="mono eyebrow hero-rise">{SITE.availability}</p>
+      <h1 class="h1 hero-rise" style="--d:80ms">Start a project<span class="dot"></span></h1>
+      <p class="lead hero-rise" style="--d:160ms">Share a few details and we'll come back with next steps, a rough timeline and a quote — {SITE.replyTime.toLowerCase()}.</p>
+      <dl class="direct hero-rise" style="--d:240ms">
+        <div><dt class="mono">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt class="mono">Based</dt><dd>{SITE.location}</dd></div>
+      </dl>
+    </div>
+
+    <form class="form hero-rise" style="--d:200ms" method="post" action={action} data-email={SITE.formEndpoint ? undefined : SITE.email} data-brief>
+      <fieldset>
+        <legend class="mono">What do you need?</legend>
+        <div class="opts">{types.map((t) => <label><input type="checkbox" name="type" value={t} /><span>{t}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend class="mono">Budget</legend>
+        <div class="opts">{budgets.map((t) => <label><input type="radio" name="budget" value={t} /><span>{t}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend class="mono">Timing</legend>
+        <div class="opts">{timing.map((t) => <label><input type="radio" name="timing" value={t} /><span>{t}</span></label>)}</div>
+      </fieldset>
+      <div class="row">
+        <label class="field"><span class="mono">Name</span><input name="name" autocomplete="name" required /></label>
+        <label class="field"><span class="mono">Work email</span><input type="email" name="email" autocomplete="email" required /></label>
+      </div>
+      <label class="field"><span class="mono">Company / product</span><input name="company" autocomplete="organization" /></label>
+      <label class="field"><span class="mono">Tell us about it</span><textarea name="message" rows="5" required placeholder="What are you building, and what does success look like?"></textarea></label>
+      <button type="submit" class="btn btn-solid" data-btn>Send brief</button>
+    </form>
+  </section>
+</Base>
+
+<script>
+  // No form endpoint configured → compose a readable email instead of a raw POST.
+  const form = document.querySelector<HTMLFormElement>('[data-brief]');
+  form?.addEventListener('submit', (e) => {
+    const to = form.dataset.email;
+    if (!to) return;
+    e.preventDefault();
+    const f = new FormData(form);
+    const body = [
+      `Name: ${f.get('name')}`,
+      `Email: ${f.get('email')}`,
+      `Company: ${f.get('company') || '-'}`,
+      `Needs: ${f.getAll('type').join(', ') || '-'}`,
+      `Budget: ${f.get('budget') || '-'}`,
+      `Timing: ${f.get('timing') || '-'}`,
+      '',
+      String(f.get('message') ?? ''),
+    ].join('\n');
+    location.href = `mailto:${to}?subject=${encodeURIComponent(`Project brief — ${f.get('company') || f.get('name')}`)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .contact { display: grid; gap: 56px; padding-block: clamp(64px, 9vw, 130px); }
+  @media (min-width: 1000px) { .contact { grid-template-columns: 1fr 1.15fr; gap: 80px; } .side { position: sticky; top: 110px; align-self: start; } }
+  .side { display: grid; gap: 24px; }
+  .direct { display: grid; gap: 18px; margin-top: 12px; }
+  .direct dd { font-size: 18px; margin-top: 4px; }
+  .form { display: grid; gap: 26px; padding: clamp(24px, 3vw, 40px); background: var(--card); border: 1px solid var(--line); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span { display: inline-block; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line-3); font-size: 14px; cursor: pointer; transition: all 0.3s; }
+  .opts label:hover span { border-color: var(--soft); }
+  .opts input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: grid; gap: 26px; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 10px; }
+  .field input, .field textarea { background: transparent; border: 0; border-bottom: 1px solid var(--line-3); padding: 10px 0; font-size: 17px; outline: none; transition: border-color 0.3s; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); }
+  .field textarea::placeholder { color: var(--faint); }
+  .form .btn { justify-self: start; }
+</style>

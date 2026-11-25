@@ -1,0 +1,308 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Art from '../components/Art.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { COMPARE, DIFFERENCE, HERO, PLANS, PROCESS, SERVICES, SITE, STACK, STATS, TICKER } from '../site.config';
+import { faqPage } from '../lib/schema';
+
+const work = (await getCollection('work', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = work.filter((p) => p.data.featured).slice(0, 4);
+const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg>';
+---
+
+<Base jsonLd={[faqPage()]}>
+  <!-- ───────── Hero ───────── -->
+  <section class="hero" data-hero-stage aria-labelledby="hero-title">
+    <canvas class="hero-grid" data-hero-grid aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="mono eyebrow hero-rise">{HERO.eyebrow}</p>
+      <h1 class="h1" id="hero-title">
+        {HERO.title.map((line, i) => <span class="hero-rise line" style={`--d:${80 + i * 90}ms`}>{line}{i === HERO.title.length - 1 && <span class="dot" />}</span>)}
+      </h1>
+      <p class="lead hero-rise" style="--d:380ms">{HERO.lead}</p>
+      <div class="hero-actions hero-rise" style="--d:460ms">
+        <a href={SITE.bookingUrl} class="btn btn-solid" data-btn>Start a project</a>
+        <a href="/work" class="btn btn-ghost" data-btn>See our work</a>
+      </div>
+      <ul class="chips hero-rise" style="--d:560ms" role="list" aria-label="What we make">
+        {HERO.chips.map((c, i) => <li class:list={['chip', { 'is-on': i % 3 === 0 }]}><i></i>{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── Stats + stack ───────── -->
+  <section class="stats-row" aria-label="Studio at a glance">
+    <div class="stats">
+      {STATS.map((s, i) => (
+        <div class="stat" data-rise style={`--d:${i * 90}ms`}>
+          <p class="stat-v"><span data-count={s.value}>{s.value}</span><span class="accent">{s.suffix}</span></p>
+          <p class="mono">{s.label}</p>
+        </div>
+      ))}
+    </div>
+    <div class="stack">
+      <p class="mono">Building with</p>
+      <ul role="list" class="stack-list">{STACK.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- ───────── Ticker ───────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => <span>{TICKER.map((w) => <><b>{w}</b><i>✦</i></>)}</span>)}
+    </div>
+  </div>
+
+  <!-- ───────── Selected work ───────── -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <div data-rise>
+          <p class="mono eyebrow">Selected work</p>
+          <h2 class="h2" id="work-title" style="margin-top:18px">Products we've designed <span class="muted">and shipped</span></h2>
+        </div>
+        <div data-rise style="--d:100ms">
+          <p>A selection of recent launches across product design, landing pages, websites and brand.</p>
+          <a href="/work" class="link-arrow" style="margin-top:18px">All projects <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+      <div class="work-grid">
+        {featured.map((p, i) => <WorkCard project={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Difference ───────── -->
+  <section class="section" id="difference" aria-labelledby="diff-title">
+    <div class="wrap">
+      <div class="section-head" data-rise>
+        <p class="mono eyebrow">Why Slyke</p>
+        <h2 class="h2" id="diff-title">An extension of your team, <span class="muted">not another vendor to manage</span></h2>
+      </div>
+      <div class="grid-box diff-grid">
+        {DIFFERENCE.map((d, i) => (
+          <article class="diff" data-rise style={`--d:${i * 100}ms`}>
+            <div class="diff-top"><span class="mono">{d.id}</span><span class="vs mono"><s>{d.vs[0]}</s> → <b>{d.vs[1]}</b></span></div>
+            <Art name={d.art as any} />
+            <h3 class="h3">{d.title}</h3>
+            <p class="muted">{d.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Services ───────── -->
+  <section class="section" id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <div data-rise>
+          <p class="mono eyebrow">Services</p>
+          <h2 class="h2" id="svc-title" style="margin-top:18px">What we design, <span class="muted">and what we build</span></h2>
+        </div>
+        <p data-rise style="--d:100ms">Websites, product design, engineering and branding for teams where quality is non-negotiable.</p>
+      </div>
+      <div class="grid-box svc-grid">
+        {SERVICES.map((s, i) => (
+          <article class="svc" id={s.slug} data-rise style={`--d:${(i % 2) * 100}ms`}>
+            <div class="svc-art"><Art name={s.art as any} /></div>
+            <div class="svc-body">
+              <p class="mono"><span class="accent">{s.id}</span> · {s.title}</p>
+              <h3 class="h3">{s.headline}</h3>
+              <p class="muted">{s.body}</p>
+              <ul class="svc-tags" role="list">{s.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+        <a href={SITE.bookingUrl} class="svc svc-cta" data-rise style="--d:100ms">
+          <canvas data-pixels="bars" aria-hidden="true"></canvas>
+          <span class="mono">Not sure what you need?</span>
+          <span class="h3">Book a 30-min intro call →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Process (sticky scroll timeline) ───────── -->
+  <section class="section process" id="process" aria-labelledby="proc-title" data-timeline>
+    <div class="wrap proc">
+      <div class="proc-side">
+        <div class="proc-sticky">
+          <p class="mono eyebrow">How we work</p>
+          <h2 class="h2" id="proc-title" style="margin-top:18px">First call to live, <span class="muted">without the drama</span></h2>
+          <p class="mono" style="margin-top:28px">Scroll to follow a project</p>
+          <div class="proc-num" aria-hidden="true"><span data-tl-num>00</span><small>/0{PROCESS.length - 1}</small></div>
+          <div class="proc-bar" data-tl-bar aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <ol class="proc-list" role="list">
+        {PROCESS.map((p) => (
+          <li class="step" data-step={p.num}>
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="mono"><span class="accent">{p.when}</span> · Step {p.num}</p>
+            <h3 class="h3">{p.title}</h3>
+            <p class="muted">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────── Compare ───────── -->
+  <section class="section" aria-labelledby="cmp-title">
+    <div class="wrap">
+      <div class="section-head" data-rise>
+        <p class="mono eyebrow">How we compare</p>
+        <h2 class="h2" id="cmp-title">Senior studio speed, <span class="muted">without the hiring cycle</span></h2>
+      </div>
+      <div class="cmp-wrap" data-rise>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr-only">Criteria</span></th>{COMPARE.cols.map((c, i) => <th scope="col" class:list={{ us: i === 0 }}>{c}</th>)}</tr></thead>
+          <tbody>
+            {COMPARE.rows.map(([k, ...v]) => (
+              <tr><th scope="row" class="mono">{k}</th>{v.map((x, i) => <td class:list={{ us: i === 0 }}>{i === 0 && <span class="tick" aria-hidden="true">✓</span>}{x}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Plans ───────── -->
+  <section class="section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <div data-rise>
+          <p class="mono eyebrow">Ways to work</p>
+          <h2 class="h2" id="plans-title" style="margin-top:18px">Start small, <span class="muted">scale when it fits</span></h2>
+        </div>
+        <p data-rise style="--d:100ms">Most partnerships start with a one-week trial sprint — real deliverables, no lock-in.</p>
+      </div>
+      <div class="grid-box plans">
+        {PLANS.map((p, i) => (
+          <article class:list={['plan', { featured: p.featured }]} data-rise style={`--d:${i * 100}ms`}>
+            {p.featured && <span class="plan-badge mono">Most chosen</span>}
+            <p class="mono">{p.name}</p>
+            <p class="plan-price">{p.price}</p>
+            <p class="muted small">{p.note}</p>
+            <ul role="list">{p.points.map((x) => <li>{x}</li>)}</ul>
+            <a href={SITE.bookingUrl} class:list={['btn', p.featured ? 'btn-solid' : 'btn-ghost']} data-btn>{p.cta}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq />
+  <Cta />
+</Base>
+
+<style>
+  /* hero */
+  .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; min-height: min(92vh, 900px); display: flex; align-items: flex-start; }
+  .hero-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 760px) { .hero-grid { top: auto; height: 210px; } .hero-inner { padding-bottom: 240px; } }
+  .hero-inner { position: relative; padding-block: clamp(72px, 11vw, 140px) clamp(220px, 26vw, 320px); display: grid; gap: 28px; pointer-events: none; }
+  .hero-inner a, .hero-inner li { pointer-events: auto; }
+  .hero .h1 { display: grid; font-size: min(7.2vw, 100px); }
+  .hero .line { display: block; white-space: nowrap; }
+  @media (max-width: 760px) { .hero .h1 { font-size: 8.4vw; } }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; max-width: 760px; }
+
+  /* stats */
+  .stats-row { display: grid; border-bottom: 1px solid var(--line); }
+  @media (min-width: 1000px) { .stats-row { grid-template-columns: 1.2fr 1fr; } }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 34px var(--gutter); border-right: 1px solid var(--line); display: grid; gap: 10px; align-content: end; }
+  .stat-v { white-space: nowrap; font-size: clamp(34px, 3.4vw, 54px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+  .stat .mono { font-size: 11px; }
+  .stack { padding: 34px var(--gutter); display: grid; gap: 16px; align-content: center; border-top: 1px solid var(--line); }
+  @media (min-width: 1000px) { .stack { border-top: 0; } }
+  .stack-list { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; color: var(--soft); font-size: 15px; }
+  .stack-list li { transition: color 0.3s; }
+  .stack-list li:hover { color: var(--accent); }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } .stat { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+  /* ticker */
+  .ticker { overflow: hidden; border-bottom: 1px solid var(--line); padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .ticker-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .ticker-track > span { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
+  .ticker b { font-weight: 500; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -0.04em; color: var(--muted-2); transition: color 0.3s; }
+  .ticker b:nth-child(4n + 1) { color: var(--ink); }
+  .ticker i { font-style: normal; color: var(--accent); font-size: 14px; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* work */
+  .work-grid { display: grid; gap: 40px 18px; }
+  @media (min-width: 900px) { .work-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* difference */
+  .diff-grid { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .diff-grid { grid-template-columns: repeat(3, 1fr); } }
+  .diff { padding: 28px; display: grid; gap: 16px; align-content: start; }
+  .diff-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .vs { font-size: 10.5px; }
+  .vs s { color: var(--faint); }
+  .vs b { color: var(--accent); font-weight: 500; }
+  .diff :global(.art) { margin: 12px 0 8px; }
+
+  /* services */
+  .svc-grid { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+  .svc { display: grid; grid-template-rows: auto 1fr; transition: background-color 0.5s; }
+  .svc:hover { background: var(--card-2); }
+  .svc-art { padding: 32px 28px 8px; border-bottom: 1px solid var(--line); background: radial-gradient(80% 70% at 50% 60%, rgb(10 92 254 / 0.05), transparent 70%); }
+  .svc-body { padding: 28px; display: grid; gap: 12px; align-content: start; }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 8px; }
+  .svc-cta { position: relative; overflow: hidden; min-height: 300px; padding: 28px; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; color: var(--ink); }
+  .svc-cta canvas { position: absolute; inset: auto 0 0 0; width: 100%; height: 70%; opacity: 0.9; }
+  .svc-cta > span { position: relative; }
+  .svc-cta:hover { color: var(--accent); }
+
+  /* process */
+  .proc { display: grid; gap: 56px; }
+  @media (min-width: 960px) { .proc { grid-template-columns: 1fr 1.3fr; gap: 80px; } }
+  .proc-sticky { position: sticky; top: 120px; }
+  .proc-num { margin-top: 24px; font-size: clamp(96px, 12vw, 180px); font-weight: 500; letter-spacing: -0.07em; line-height: 0.9; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .proc-num small { font-size: 0.2em; color: var(--faint); letter-spacing: 0; margin-left: 8px; }
+  .proc-bar { margin-top: 28px; height: 2px; background: var(--line-2); max-width: 320px; overflow: hidden; }
+  .proc-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .proc-list { position: relative; display: grid; gap: 0; list-style: none; padding: 0; border-left: 1px solid var(--line-2); }
+  .step { position: relative; padding: 0 0 72px 40px; display: grid; gap: 10px; opacity: 0.32; transition: opacity 0.6s var(--glide); }
+  .step:last-child { padding-bottom: 0; }
+  .step:global(.is-on) { opacity: 1; }
+  .step-dot { position: absolute; left: -6px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line-3); transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s; }
+  .step:global(.is-on) .step-dot { border-color: var(--accent); background: var(--accent); }
+  .step:global(.is-cur) .step-dot { box-shadow: 0 0 0 6px rgb(10 92 254 / 0.18); }
+  @media (max-width: 959px) { .proc-sticky { position: static; } .proc-num, .proc-bar { display: none; } .step { opacity: 1; } }
+
+  /* compare */
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--line); }
+  .cmp { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
+  .cmp th, .cmp td { text-align: left; padding: 20px 24px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp thead th { font-weight: 500; font-size: 17px; letter-spacing: -0.02em; background: var(--card); }
+  .cmp tbody th { width: 18%; font-weight: 400; }
+  .cmp td { color: var(--muted); }
+  .cmp .us { background: rgb(10 92 254 / 0.06); color: var(--ink); border-inline: 1px solid rgb(10 92 254 / 0.25); }
+  .cmp thead .us { color: var(--accent); }
+  .tick { color: var(--accent); margin-right: 8px; }
+  .cmp tr:last-child > * { border-bottom: 0; }
+
+  /* plans */
+  .plans { grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan { position: relative; padding: 32px 28px; display: grid; gap: 12px; align-content: start; }
+  .plan.featured { background: var(--card-2); box-shadow: inset 0 2px 0 var(--accent); }
+  .plan-badge { position: absolute; top: 24px; right: 24px; color: var(--accent); font-size: 10.5px; }
+  .plan-price { font-size: clamp(32px, 3.2vw, 44px); font-weight: 500; letter-spacing: -0.05em; }
+  .plan .small { font-size: 13px; }
+  .plan ul { list-style: none; padding: 0; margin: 14px 0 22px; display: grid; gap: 10px; color: var(--soft); font-size: 15px; }
+  .plan li { padding-left: 22px; position: relative; }
+  .plan li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 10px; height: 1px; background: var(--accent); }
+  .plan .btn { justify-self: start; }
+</style>

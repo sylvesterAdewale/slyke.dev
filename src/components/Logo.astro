@@ -1,0 +1,19 @@
+---
+/** Slyke mark: a pixel "S" on a 5×5 grid. */
+interface Props { size?: number; mono?: boolean; class?: string }
+const { size = 20, mono = false, class: cls = '' } = Astro.props;
+const cells = [
+  [1, 0], [2, 0], [3, 0], [4, 0],
+  [0, 1],
+  [1, 2], [2, 2], [3, 2],
+  [4, 3],
+  [0, 4], [1, 4], [2, 4], [3, 4],
+];
+---
+<svg width={size} height={size} viewBox="0 0 25 25" aria-hidden="true" class={`logo-mark ${cls}`}>
+  {cells.map(([x, y], i) => <rect x={x * 5 + 0.4} y={y * 5 + 0.4} width="4.2" height="4.2" fill={!mono && (i === 0 || i === 12) ? 'var(--accent)' : 'currentColor'} style={`--i:${i}`} />)}
+</svg>
+<style>
+  .logo-mark rect { transition: transform 0.5s var(--spring), fill 0.3s; transform-box: fill-box; transform-origin: center; transition-delay: calc(var(--i) * 18ms); }
+  :global(a:hover) > .logo-mark rect { transform: scale(0.6) rotate(45deg); fill: var(--accent); }
+</style>

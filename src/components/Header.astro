@@ -1,0 +1,85 @@
+---
+import Logo from './Logo.astro';
+import { NAV, SITE } from '../site.config';
+const path = Astro.url.pathname;
+---
+
+<header class="header" data-header>
+  <div class="bar">
+    <a href="/" class="brand" aria-label={`${SITE.name} — home`}>
+      <Logo size={20} />
+      <span>{SITE.name}</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      {NAV.map((n) => (
+        <a href={n.href} aria-current={path.startsWith(n.href) && n.href !== '/' && !n.href.includes('#') ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <span class="avail mono"><i></i>{SITE.availability}</span>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme" data-theme-toggle>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <mask id="tt-moon">
+            <rect width="24" height="24" fill="#fff" />
+            <circle class="tt-bite" cx="17" cy="7" r="7" fill="#000" />
+          </mask>
+          <circle class="tt-core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#tt-moon)" />
+          <g class="tt-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line x1="12" y1="1.5" x2="12" y2="3.5" transform={`rotate(${a} 12 12)`} />)}
+          </g>
+        </svg>
+      </button>
+      <a href={SITE.bookingUrl} class="btn btn-solid btn-sm book" data-btn>Start a project</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Mobile" data-drawer>
+    {NAV.map((n, i) => (
+      <a href={n.href} style={`--delay:${60 + i * 50}ms`}>
+        {n.label}<span class="mono">0{i + 1}</span>
+      </a>
+    ))}
+    <a href={SITE.bookingUrl} style={`--delay:${60 + NAV.length * 50}ms`} class="drawer-cta">Start a project <span class="mono">→</span></a>
+  </nav>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 30; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transition: transform 0.45s var(--glide); }
+  .header:global(.is-hidden) { transform: translateY(-100%); }
+  .bar { height: 64px; padding-inline: var(--gutter); display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
+  .links { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: var(--nav); }
+  .links a:hover, .links a[aria-current] { color: var(--ink); }
+  .actions { margin-left: auto; display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); }
+  .avail { display: none; align-items: center; gap: 8px; font-size: 11px; }
+  .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line-3); color: var(--ink); transition: border-color 0.3s, color 0.3s, transform 0.5s var(--spring); }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle:active { transform: scale(0.92); }
+  .theme-toggle svg { overflow: visible; }
+  /* dark (default) = moon; light = sun */
+  .tt-core { transition: r 0.5s var(--spring); }
+  .tt-bite { transition: cx 0.5s var(--glide), cy 0.5s var(--glide); }
+  .tt-rays { transform-origin: 12px 12px; transform: rotate(-90deg) scale(0); opacity: 0; transition: transform 0.6s var(--spring), opacity 0.3s; }
+  :global([data-theme='light']) .tt-core { r: 5; }
+  :global([data-theme='light']) .tt-bite { cx: 30; cy: -6; }
+  :global([data-theme='light']) .tt-rays { transform: none; opacity: 1; }
+  .avail i { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 0 0 rgb(62 207 142 / 0.6); animation: live 2s infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 7px rgb(62 207 142 / 0); } 100% { box-shadow: 0 0 0 0 rgb(62 207 142 / 0); } }
+  .burger { display: none; width: 44px; height: 44px; margin-right: -10px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .burger span { width: 20px; height: 1.5px; background: var(--ink); transition: transform 0.4s var(--glide); }
+  .header:global(.is-open) .burger span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .header:global(.is-open) .burger span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .drawer { display: none; flex-direction: column; max-height: 0; overflow: hidden; transition: max-height 0.5s var(--glide); }
+  .header:global(.is-open) .drawer { max-height: 520px; border-top: 1px solid var(--line); }
+  .drawer a { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gutter); border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -0.03em; opacity: 0; transform: translateY(-14px); transition: opacity 0.45s, transform 0.6s var(--expo); }
+  .header:global(.is-open) .drawer a { opacity: 1; transform: none; transition-delay: var(--delay); }
+  .drawer-cta { color: var(--accent); }
+  @media (min-width: 1180px) { .avail { display: inline-flex; } }
+  @media (max-width: 860px) {
+    .links, .book { display: none; }
+    .burger { display: flex; }
+    .drawer { display: flex; }
+  }
+</style>
