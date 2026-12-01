@@ -1,6 +1,6 @@
 ---
 title: OpenStudio
-summary: An open-source visual editor that lets designers design, animate and ship real React + Tailwind code — no handoff, no lock-in.
+summary: An open-source visual editor that lets designers design, animate and ship real React + Tailwind code, with no handoff and no lock-in.
 tags: [Developer tools, Open source]
 category: [website, branding]
 services: [Landing page, Brand identity, Product UI]
@@ -18,11 +18,11 @@ highlights:
   - { value: '0', label: 'Proprietary formats' }
   - { value: 'MIT', label: 'Open-source licence' }
 gallery:
-  - { src: ./01-hero.webp, alt: "OpenStudio hero with editor screenshot", caption: 'Hero — mono pixel type meets a real editor screenshot.', layout: full }
-  - { src: ./02-features.webp, alt: "Feature cards for live editing, animation, responsive and diffs", caption: '“One studio. Zero lock-in.” — features as interface fragments.', layout: inset }
-  - { src: ./03-handoff.webp, alt: "Skip the handoff section with timeline editor and stats", caption: 'Skip the handoff — the animation timeline doubles as an illustration.', layout: inset }
+  - { src: ./01-hero.webp, alt: "OpenStudio hero with editor screenshot", caption: 'Hero: mono pixel type meets a real editor screenshot.', layout: full }
+  - { src: ./02-features.webp, alt: "Feature cards for live editing, animation, responsive and diffs", caption: '“One studio. Zero lock-in.” Features as interface fragments.', layout: inset }
+  - { src: ./03-handoff.webp, alt: "Skip the handoff section with timeline editor and stats", caption: 'Skip the handoff: the animation timeline doubles as an illustration.', layout: inset }
   - { src: ./04-process.webp, alt: "Four-step process from install to review", caption: 'From npm create to production in four lime cards.', layout: full }
-  - { src: ./05-workflow.webp, alt: "Alternating sections for designers, developers and local-first", caption: 'Built for how you ship — alternating stories for designers and developers.', layout: inset }
+  - { src: ./05-workflow.webp, alt: "Alternating sections for designers, developers and local-first", caption: 'Built for how you ship: alternating stories for designers and developers.', layout: inset }
   - { src: ./06-pricing.webp, alt: "Open source, teams and sponsor plans", caption: 'Free to start, free forever.', layout: inset }
   - { src: ./08-cta.webp, alt: "CTA and pixel wordmark footer", caption: 'Pixel-font wordmark closes the page.', layout: full }
 ---
@@ -37,7 +37,7 @@ Visual builders have a reputation for messy output and lock-in. OpenStudio neede
 
 ## Our approach
 
-We built a split personality into the brand: a clean grotesk for credibility and a mono pixel face for the "code" moments, set against black, cream and an acid-lime accent. Every claim is backed by a visible artefact — diffs, timelines, code snippets — so the page reads like proof.
+We built a split personality into the brand: a clean grotesk for credibility and a mono pixel face for the "code" moments, set against black, cream and an acid-lime accent. Every claim is backed by a visible artefact (diffs, timelines, code snippets), so the page reads like proof.
 
 ## Outcome
 

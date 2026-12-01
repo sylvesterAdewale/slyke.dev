@@ -7,8 +7,8 @@ import { breadcrumbs } from '../lib/schema';
 ---
 
 <Base
-  title="About — a senior design & engineering partner"
-  description="Slyke is a senior, multidisciplinary design and engineering partner. One team for product UI/UX, websites, branding and full-stack builds — embedded with scale-ups and enterprise teams."
+  title="About: a senior design & engineering partner"
+  description="Slyke is a senior, multidisciplinary design and engineering partner. One team for product UI/UX, websites, branding and full-stack builds, embedded with scale-ups and enterprise teams."
   jsonLd={[
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
     { '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${SITE.name}`, url: new URL('/about', SITE.url).href, about: { '@id': `${SITE.url}/#org` } },
@@ -22,9 +22,9 @@ import { breadcrumbs } from '../lib/schema';
   <section class="section">
     <div class="wrap two">
       <div class="prose" data-rise>
-        <p><strong>{SITE.name} is a design and engineering partner for scale-ups and enterprise products.</strong> We plug into in-house teams to ship high-fidelity product design, interactive websites and production-grade code — without the overhead of hiring.</p>
+        <p><strong>{SITE.name} is a design and engineering partner for scale-ups and enterprise products.</strong> We plug into in-house teams to ship high-fidelity product design, interactive websites and production-grade code, without the overhead of hiring.</p>
         <p>Most agencies hand work off to juniors or split design and development across vendors. We do the opposite: one senior, multidisciplinary team runs the whole thing end to end, from first sketch to deployed product.</p>
-        <p>We are small on purpose. A handful of projects at a time means every client gets direct access to the people doing the work, daily progress in Slack and decisions made in hours, not weeks.</p>
+        <p>We are small on purpose. A handful of projects at a time means every client gets direct access to the people doing the work, daily progress in Slack and decisions made in hours.</p>
       </div>
       <div class="art-col" data-rise style="--d:120ms"><Art name="oneteam" /></div>
     </div>
@@ -34,7 +34,7 @@ import { breadcrumbs } from '../lib/schema';
     <div class="wrap">
       <div class="section-head" data-rise>
         <p class="mono eyebrow">Principles</p>
-        <h2 class="h2">How we hold ourselves <span class="muted">to account</span></h2>
+        <h2 class="h2">Four working <span class="muted">principles</span></h2>
       </div>
       <dl class="grid-box pr">
         {PRINCIPLES.map((p, i) => (

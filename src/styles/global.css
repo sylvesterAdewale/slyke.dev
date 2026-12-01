@@ -11,7 +11,7 @@
   --muted: #a0a0a0;
   --muted-2: #7a7a7a;
   --faint: #5a5a5a;
-  --accent: #0a5cfe; /* Slyke blue — keep in sync with src/scripts/pixels.ts */
+  --accent: #0a5cfe; /* Slyke blue, keep in sync with src/scripts/pixels.ts */
   --accent-soft: #4d8dff;
   --gutter: clamp(20px, 4vw, 56px);
   --max: 80rem;
@@ -32,7 +32,7 @@
   color-scheme: dark;
 }
 
-/* Light theme — opt-in via the toggle (dark is the default, regardless of OS setting) */
+/* Light theme: opt-in via the toggle (dark is the default, regardless of OS setting) */
 :root[data-theme='light'] {
   --bg: #f6f6f3;
   --card: #ffffff;

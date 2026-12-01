@@ -9,7 +9,7 @@ const d = project.data;
 ---
 
 <article class="work-card" data-cats={d.category.join(' ')} data-rise style={`--d:${(index % 2) * 120}ms`}>
-  <a href={`/work/${project.id}`} class="wc-link" data-cursor="View" aria-label={`${d.title} — ${d.summary}`}>
+  <a href={`/work/${project.id}`} class="wc-link" data-cursor="View" aria-label={`${d.title}: ${d.summary}`}>
     <div class="wc-tabs" aria-hidden="true">
       {d.tags.map((t) => <span class="wc-tab">{t}</span>)}
     </div>

@@ -56,7 +56,7 @@ export const caseStudy = (p: { title: string; summary: string; path: string; ima
   '@type': 'CreativeWork',
   '@id': `${abs(p.path)}#work`,
   name: p.title,
-  headline: `${p.title} — case study`,
+  headline: `${p.title} case study`,
   abstract: p.summary,
   description: p.summary,
   url: abs(p.path),
@@ -71,7 +71,7 @@ export const caseStudy = (p: { title: string; summary: string; path: string; ima
 export const collectionPage = (items: { title: string; path: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: `Work — ${SITE.name}`,
+  name: `Work | ${SITE.name}`,
   url: abs('/work'),
   mainEntity: {
     '@type': 'ItemList',

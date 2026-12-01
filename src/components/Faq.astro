@@ -1,5 +1,5 @@
 ---
-/** FAQ accordion using native <details> — zero JS, crawlable, answers always in the DOM (AEO). */
+/** FAQ accordion using native <details>: zero JS, crawlable, answers always in the DOM (AEO). */
 import { FAQ, SITE } from '../site.config';
 interface Props { items?: typeof FAQ; title?: string }
 const { items = FAQ, title = 'Questions, answered' } = Astro.props;
@@ -10,7 +10,7 @@ const { items = FAQ, title = 'Questions, answered' } = Astro.props;
     <div class="faq-head" data-rise>
       <p class="mono eyebrow">FAQ</p>
       <h2 class="h2" id="faq-title">{title}<span class="dot"></span></h2>
-      <p class="muted">Anything else? Email <a href={`mailto:${SITE.email}`} class="accent">{SITE.email}</a> — {SITE.replyTime.toLowerCase()}.</p>
+      <p class="muted">Anything else? Email <a href={`mailto:${SITE.email}`} class="accent">{SITE.email}</a>. {SITE.replyTime}.</p>
     </div>
     <div class="faq-list">
       {items.map((f, i) => (

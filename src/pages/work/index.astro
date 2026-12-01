@@ -16,7 +16,7 @@ const count = (cat: string) => (cat === 'all' ? work.length : work.filter((p) =>
 ---
 
 <Base
-  title="Work — case studies in product design, websites & branding"
+  title="Work: case studies in product design, websites & branding"
   description="Selected case studies from Slyke: product UI/UX, landing pages, marketing websites and brand identities for scale-ups and enterprise products."
   jsonLd={[
     collectionPage(work.map((p) => ({ title: p.data.title, path: `/work/${p.id}` }))),

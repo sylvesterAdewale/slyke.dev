@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { FAQ, PROCESS, SERVICES, SITE } from '../site.config';
 
-/** /llms.txt — a plain-text brief for AI answer engines (AEO). Generated from site content. */
+/** /llms.txt: a plain-text brief for AI answer engines (AEO). Generated from site content. */
 export const GET: APIRoute = async () => {
   const work = (await getCollection('work', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
   const u = (p: string) => new URL(p, SITE.url).href;
@@ -21,7 +21,7 @@ ${SITE.name} is a ${SITE.tagline.toLowerCase()} It works as an embedded extensio
 ${SERVICES.map((s) => `- [${s.title}](${u(`/#${s.slug}`)}): ${s.body} (${s.tags.join(', ')})`).join('\n')}
 
 ## Process
-${PROCESS.map((p) => `- ${p.when} — ${p.title}: ${p.body}`).join('\n')}
+${PROCESS.map((p) => `- ${p.when}, ${p.title}: ${p.body}`).join('\n')}
 
 ## Case studies
 ${work.map((p) => `- [${p.data.title}](${u(`/work/${p.id}`)}): ${p.data.summary} Industry: ${p.data.industry}. Services: ${p.data.services.join(', ')}.`).join('\n')}

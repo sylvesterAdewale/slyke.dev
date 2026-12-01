@@ -21,7 +21,7 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
     <div class="side">
       <p class="mono eyebrow hero-rise">{SITE.availability}</p>
       <h1 class="h1 hero-rise" style="--d:80ms">Start a project<span class="dot"></span></h1>
-      <p class="lead hero-rise" style="--d:160ms">Share a few details and we'll come back with next steps, a rough timeline and a quote — {SITE.replyTime.toLowerCase()}.</p>
+      <p class="lead hero-rise" style="--d:160ms">Share a few details and we'll come back with next steps, a rough timeline and a quote. {SITE.replyTime}.</p>
       <dl class="direct hero-rise" style="--d:240ms">
         <div><dt class="mono">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         <div><dt class="mono">Based</dt><dd>{SITE.location}</dd></div>
@@ -70,7 +70,7 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
       '',
       String(f.get('message') ?? ''),
     ].join('\n');
-    location.href = `mailto:${to}?subject=${encodeURIComponent(`Project brief — ${f.get('company') || f.get('name')}`)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(`Project brief: ${f.get('company') || f.get('name')}`)}&body=${encodeURIComponent(body)}`;
   });
 </script>
 

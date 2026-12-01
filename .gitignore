@@ -26,6 +26,8 @@ Thumbs.db
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+.agents/
+skills-lock.json
 AGENTS.md
 .cursor/
 .cursorrules

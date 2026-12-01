@@ -1,5 +1,5 @@
 /**
- * Site-wide content & settings. Edit copy here — every page reads from this file.
+ * Site-wide content & settings. Edit copy here; every page reads from this file.
  * Projects live in src/content/work/<slug>/index.md (see README).
  */
 
@@ -7,9 +7,9 @@ export const SITE = {
   name: 'Slyke',
   legalName: 'Slyke Studio',
   url: 'https://slyke.dev', // ← change to your real domain
-  title: 'Slyke — Design & engineering partner for scale-ups and enterprise products',
+  title: 'Slyke | Design & engineering partner for scale-ups and enterprise products',
   description:
-    'Slyke is a senior design and engineering partner for scale-ups and enterprise teams. Product UI/UX, landing pages, websites, branding and full-stack builds — from Figma to production.',
+    'Slyke is a senior design and engineering partner for scale-ups and enterprise teams. Product UI/UX, landing pages, websites, branding and full-stack builds, from Figma to production.',
   tagline: 'Design & engineering partner for scale-ups and enterprise products.',
   locale: 'en',
   email: 'hello@slyke.dev', // ← change
@@ -38,7 +38,7 @@ export const NAV = [
 export const HERO = {
   eyebrow: 'Design × Engineering studio',
   title: ['Design & engineering', 'for products that scale'],
-  lead: 'Slyke works as an extension of your in-house team — shipping high-fidelity product design, interactive websites and production-grade code for scale-ups and enterprise products.',
+  lead: 'Slyke works as an extension of your in-house team, shipping high-fidelity product design, interactive websites and production-grade code for scale-ups and enterprise products.',
   chips: [
     'Product UI/UX',
     'Design systems',
@@ -100,7 +100,7 @@ export const DIFFERENCE = [
   {
     id: 'D/02',
     title: 'Design and code, one team',
-    body: 'One multidisciplinary crew owns UX, UI, motion and engineering — so nothing gets lost between vendors.',
+    body: 'One multidisciplinary crew owns UX, UI, motion and engineering, so nothing gets lost between vendors.',
     vs: ['Split vendors', 'One team'],
     art: 'oneteam',
   },
@@ -119,7 +119,7 @@ export const SERVICES = [
     slug: 'product-design',
     title: 'Product UI/UX',
     headline: 'Interfaces that are simple to use and easy to build',
-    body: 'Research, flows and pixel-perfect Figma for web apps, mobile apps and dashboards — designed with engineering constraints in mind from day one.',
+    body: 'Research, flows and pixel-perfect Figma for web apps, mobile apps and dashboards, designed with engineering constraints in mind from day one.',
     tags: ['Web apps', 'Mobile apps', 'Dashboards', 'Design systems', 'Desktop apps'],
     art: 'product',
   },
@@ -128,7 +128,7 @@ export const SERVICES = [
     slug: 'engineering',
     title: 'Full-stack engineering',
     headline: 'From Figma to production, written by seniors',
-    body: 'We take products from design file to deployed — typed, tested and documented. No templates, no shortcuts, no AI slop.',
+    body: 'We take products from design file to deployed: typed, tested and documented. No templates and no AI slop.',
     tags: ['Next.js', 'TypeScript', 'Node.js', 'React Native', 'Supabase', 'PostgreSQL'],
     art: 'engineering',
   },
@@ -136,8 +136,8 @@ export const SERVICES = [
     id: '03',
     slug: 'landing-pages',
     title: 'Landing pages',
-    headline: 'Launch pages that convert, not just impress',
-    body: 'Conversion-focused pages for SaaS and tech with custom visuals, motion and interaction — built to load fast and rank.',
+    headline: 'Conversion-focused launch pages for SaaS and tech',
+    body: 'Conversion-focused pages for SaaS and tech with custom visuals, motion and interaction, built to load fast and rank.',
     tags: ['Marketing pages', 'Waitlists', 'Product pages', 'Rive', 'Lottie'],
     art: 'landing',
   },
@@ -145,8 +145,8 @@ export const SERVICES = [
     id: '04',
     slug: 'websites',
     title: 'Full websites',
-    headline: 'Custom sites your team can actually edit',
-    body: 'Marketing and CMS websites built from scratch in Framer, Webflow, Astro or Next.js — handed over with a CMS your team owns.',
+    headline: 'Custom sites your team can edit',
+    body: 'Marketing and CMS websites built from scratch in Framer, Webflow, Astro or Next.js, handed over with a CMS your team owns.',
     tags: ['Framer', 'Webflow', 'Astro', 'Next.js', 'Sanity', 'CMS'],
     art: 'websites',
   },
@@ -155,7 +155,7 @@ export const SERVICES = [
     slug: 'branding',
     title: 'Branding',
     headline: 'Identities with a system behind them',
-    body: 'Logo, colour, typography and visual language — packaged into a brand portal your whole team can pull from.',
+    body: 'Logo, colour, typography and visual language, packaged into a brand portal your whole team can pull from.',
     tags: ['Logo', 'Typography', 'Colour systems', 'Brand portal', 'Pitch decks'],
     art: 'branding',
   },
@@ -178,7 +178,7 @@ export const PROCESS = [
     num: '02',
     when: 'Week 1–2',
     title: 'Discovery & flows',
-    body: 'Audit, user flows and information architecture — the skeleton everything else hangs on.',
+    body: 'Audit, user flows and information architecture: the skeleton everything else hangs on.',
   },
   {
     num: '03',
@@ -196,7 +196,7 @@ export const PROCESS = [
     num: '05',
     when: 'Launch',
     title: 'Ship & scale',
-    body: 'QA, performance and SEO passes, then launch. Stay on retainer to keep iterating, or take the keys — you own everything.',
+    body: 'QA, performance and SEO passes, then launch. Stay on retainer to keep iterating, or take the keys. You own everything.',
   },
 ];
 
@@ -237,7 +237,7 @@ export const PLANS = [
   },
 ];
 
-/** Written as direct answers — these power the on-page FAQ and FAQPage schema (AEO). */
+/** Written as direct answers; these power the on-page FAQ and FAQPage schema (AEO). */
 export const FAQ = [
   {
     q: 'What does Slyke do?',
@@ -245,7 +245,7 @@ export const FAQ = [
   },
   {
     q: 'Who will I work with?',
-    a: 'Senior designers and engineers only. You get a direct line to the lead designer and a hands-on project lead — the people on the first call are the people doing the work.',
+    a: 'Senior designers and engineers only. You get a direct line to the lead designer and a hands-on project lead. The people on the first call are the people doing the work.',
   },
   {
     q: 'How do we work together?',
@@ -253,7 +253,7 @@ export const FAQ = [
   },
   {
     q: 'Do you offer full-stack engineering?',
-    a: 'Yes. We take products from Figma to production — front-end, back-end, databases, auth and integrations — using Next.js, Node.js, Supabase, PostgreSQL and React Native.',
+    a: 'Yes. We take products from Figma to production (front-end, back-end, databases, auth and integrations) using Next.js, Node.js, Supabase, PostgreSQL and React Native.',
   },
   {
     q: 'Can you work with our in-house team?',
@@ -269,13 +269,13 @@ export const FAQ = [
   },
   {
     q: 'Who owns the work?',
-    a: 'You do. All design files, source code, repositories and IP are transferred to you — no lock-in and no licence fees.',
+    a: 'You do. All design files, source code, repositories and IP are transferred to you, with no lock-in and no licence fees.',
   },
 ];
 
 export const PRINCIPLES = [
   { k: 'Craft', v: 'Every pixel and every line of code is reviewed by a senior before it ships.' },
   { k: 'Clarity', v: 'Plain-English updates, visible progress, no surprises on scope or cost.' },
-  { k: 'Speed', v: 'Design and engineering run in parallel so launches happen in weeks, not quarters.' },
-  { k: 'Ownership', v: 'We treat your product like our own — and hand over every file when we are done.' },
+  { k: 'Speed', v: 'Design and engineering run in parallel so launches happen in weeks.' },
+  { k: 'Ownership', v: 'You own the work: we hand over every file when we are done.' },
 ];

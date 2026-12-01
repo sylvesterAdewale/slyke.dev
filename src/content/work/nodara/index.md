@@ -18,9 +18,9 @@ highlights:
   - { value: '2', label: 'Clouds unified in one console' }
   - { value: '3', label: 'Plans, from free to enterprise' }
 gallery:
-  - { src: ./01-hero.webp, alt: "nodara hero with isometric GPU and phone illustration", caption: 'Hero — an isometric GPU and phone sit on a technical grid.', layout: full }
+  - { src: ./01-hero.webp, alt: "nodara hero with isometric GPU and phone illustration", caption: 'Hero: an isometric GPU and phone sit on a technical grid.', layout: full }
   - { src: ./02-problem.webp, alt: "Problem statement with three key metrics", caption: 'One sentence and three numbers do the selling.', layout: full }
-  - { src: ./03-platform.webp, alt: "Two clouds one command center section with GPU and phone product cards", caption: '“Two Clouds. One Command Center.” — lit product cards on deep navy.', layout: inset }
+  - { src: ./03-platform.webp, alt: "Two clouds one command center section with GPU and phone product cards", caption: '“Two Clouds. One Command Center.” Lit product cards on deep navy.', layout: inset }
   - { src: ./04-integrations.webp, alt: "Grid of integration logos", caption: 'Plugs into the stack teams already run.', layout: inset }
   - { src: ./05-pricing.webp, alt: "Starter, Pro and Enterprise pricing", caption: 'Pay for seconds, not servers.', layout: inset }
   - { src: ./06-cta.webp, alt: "Final CTA with oversized wordmark footer", caption: 'Closing CTA and an oversized wordmark footer.', layout: full }
@@ -32,7 +32,7 @@ nodara gives AI and mobile teams instant access to high-end GPUs and real cloud 
 
 ## The challenge
 
-Infrastructure buyers are sceptical and technical. The page had to explain **two** products — GPU compute and device farms — without diluting either, and make per-second billing feel tangible.
+Infrastructure buyers are sceptical and technical. The page had to explain **two** products (GPU compute and device farms) without diluting either, and make per-second billing feel tangible.
 
 ## Our approach
 

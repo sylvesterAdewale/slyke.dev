@@ -18,12 +18,12 @@ highlights:
   - { value: '6', label: 'Chains bridged in the UI' }
   - { value: '3', label: 'Pricing tiers' }
 gallery:
-  - { src: ./01-hero.webp, alt: "mocraw hero with three phone screens showing wallet balances", caption: 'Hero — the app floats over a soft gradient, chain logos anchor trust.', layout: full }
+  - { src: ./01-hero.webp, alt: "mocraw hero with three phone screens showing wallet balances", caption: 'Hero: the app floats over a soft gradient, and chain logos anchor trust.', layout: full }
   - { src: ./02-services.webp, alt: "Cards for multi-wallet tracking, portfolio tracking and wallet-to-wallet swaps", caption: 'Core features expressed as live UI fragments.', layout: inset }
   - { src: ./03-features.webp, alt: "Bento grid of security, analytics, bridging and batch actions", caption: 'Bento grid: security, analytics, bridging and batch actions.', layout: inset }
-  - { src: ./04-how.webp, alt: "Dark how-it-works timeline from download to automate", caption: 'A dark interlude for “How it works” — five steps on a vertical rail.', layout: full }
+  - { src: ./04-how.webp, alt: "Dark how-it-works timeline from download to automate", caption: 'A dark interlude for “How it works”: five steps on a vertical rail.', layout: full }
   - { src: ./05-proof.webp, alt: "Testimonial and key stats row", caption: 'Proof and product numbers.', layout: inset }
-  - { src: ./06-pricing.webp, alt: "Starter, Pro and Whale pricing plans", caption: 'Pricing — Starter, Pro and Whale.', layout: inset }
+  - { src: ./06-pricing.webp, alt: "Starter, Pro and Whale pricing plans", caption: 'Pricing: Starter, Pro and Whale.', layout: inset }
   - { src: ./07-cta.webp, alt: "Gradient call to action and footer", caption: 'Gradient CTA that echoes the app’s balance card.', layout: full }
 ---
 
@@ -33,11 +33,11 @@ mocraw is built for on-chain traders who juggle dozens of wallets across browser
 
 ## The challenge
 
-Crypto products tend to look either intimidating or untrustworthy. mocraw needed to feel **calm, secure and fast** — approachable enough for a new trader, dense enough for someone managing 120 wallets.
+Crypto products tend to look either intimidating or untrustworthy. mocraw needed to feel **calm, secure and fast**: approachable enough for a new trader, dense enough for someone managing 120 wallets.
 
 ## Our approach
 
-We paired a light, airy layout and a serif/sans headline mix with precise, data-rich UI. Every feature card contains a real interface fragment — balances, swap tickets, alerts — so visitors understand the product without reading a word.
+We paired a light, airy layout and a serif/sans headline mix with precise, data-rich UI. Every feature card contains a real interface fragment (balances, swap tickets, alerts), so visitors see the product in every card.
 
 A single dark "How it works" band breaks the rhythm and walks through the five-step flow, before pricing and a gradient CTA bring the page back to the app's signature balance card.
 
