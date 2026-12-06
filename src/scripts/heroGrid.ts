@@ -45,7 +45,7 @@ export function initHeroGrid(canvas: HTMLCanvasElement, stage: HTMLElement) {
         // a cell "exists" when its level <= 1
         level[i] = fromBottom / (sky[c] + rightBias) + seed[i] * 0.28;
       }
-    colors = Array.from({ length: rows }, (_, r) => `rgb(${mix(r / rows * 1.2 - 0.15).join(',')})`);
+    colors = Array.from({ length: rows }, (_, r) => `rgb(${mix(r / rows * 0.85 - 0.22).join(',')})`);
     if (still) draw(performance.now());
   };
 

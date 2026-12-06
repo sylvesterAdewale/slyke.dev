@@ -46,17 +46,25 @@ const path = Astro.url.pathname;
 </header>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 30; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transition: transform 0.45s var(--glide); }
+  .header { position: sticky; top: 0; z-index: 30; background: var(--header-bg); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid var(--line); transition: transform 0.45s var(--glide); }
   .header:global(.is-hidden) { transform: translateY(-100%); }
-  .bar { height: 64px; padding-inline: var(--gutter); display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
-  .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
-  .links { display: flex; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: var(--nav); }
-  .links a:hover, .links a[aria-current] { color: var(--ink); }
-  .actions { margin-left: auto; display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); }
+  .bar { height: 60px; padding-inline: var(--gutter); display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+  .links { display: flex; gap: 2px; font-size: 14px; font-weight: 500; color: var(--nav); }
+  .links a { padding: 7px 11px; border-radius: 8px; }
+  .links a:hover, .links a[aria-current] { color: var(--ink); background: rgb(127 127 140 / 0.12); }
+  .actions { margin-left: auto; display: flex; align-items: center; gap: clamp(8px, 1.2vw, 16px); }
   .avail { display: none; align-items: center; gap: 8px; font-size: 11px; }
-  .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line-3); color: var(--ink); transition: border-color 0.3s, color 0.3s, transform 0.5s var(--spring); }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .theme-toggle:active { transform: scale(0.92); }
+  .theme-toggle {
+    width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: var(--soft);
+    background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px rgb(255 255 255 / 0.07);
+    transition: background-color 0.25s, color 0.25s, scale 0.15s;
+  }
+  :global([data-theme='light']) .theme-toggle { background: #fff; box-shadow: 0 0 0 1px rgb(9 9 11 / 0.1), 0 1px 2px rgb(9 9 11 / 0.06); }
+  .theme-toggle:hover { color: var(--ink); background: rgb(255 255 255 / 0.12); }
+  :global([data-theme='light']) .theme-toggle:hover { background: #f4f4f5; }
+  .theme-toggle:active { scale: 0.94; }
+  .theme-toggle svg { width: 17px; height: 17px; }
   .theme-toggle svg { overflow: visible; }
   /* dark (default) = moon; light = sun */
   .tt-core { transition: r 0.5s var(--spring); }
@@ -65,8 +73,8 @@ const path = Astro.url.pathname;
   :global([data-theme='light']) .tt-core { r: 5; }
   :global([data-theme='light']) .tt-bite { cx: 30; cy: -6; }
   :global([data-theme='light']) .tt-rays { transform: none; opacity: 1; }
-  .avail i { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 0 0 rgb(62 207 142 / 0.6); animation: live 2s infinite; }
-  @keyframes live { 70% { box-shadow: 0 0 0 7px rgb(62 207 142 / 0); } 100% { box-shadow: 0 0 0 0 rgb(62 207 142 / 0); } }
+  .avail i { width: 7px; height: 7px; border-radius: 50%; background: var(--spark); box-shadow: 0 0 0 0 rgb(250 204 21 / 0.6); animation: live 2s infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 7px rgb(250 204 21 / 0); } 100% { box-shadow: 0 0 0 0 rgb(250 204 21 / 0); } }
   .burger { display: none; width: 44px; height: 44px; margin-right: -10px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
   .burger span { width: 20px; height: 1.5px; background: var(--ink); transition: transform 0.4s var(--glide); }
   .header:global(.is-open) .burger span:first-child { transform: translateY(3.25px) rotate(45deg); }

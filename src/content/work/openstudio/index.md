@@ -29,15 +29,15 @@ gallery:
 
 ## Overview
 
-OpenStudio is a visual editor that runs inside your Next.js project: drag, style and animate on a live canvas while every change is written as clean TSX and Tailwind. Slyke created the identity, the launch site and key editor screens.
+OpenStudio is a visual editor that runs inside your Next.js project: drag, style and animate on a live canvas while every change is written as clean TSX and Tailwind. I created the identity, the launch site and key editor screens.
 
 ## The challenge
 
 Visual builders have a reputation for messy output and lock-in. OpenStudio needed to win over **developers** (who distrust generated code) and **designers** (who want Framer-level freedom) at the same time.
 
-## Our approach
+## My approach
 
-We built a split personality into the brand: a clean grotesk for credibility and a mono pixel face for the "code" moments, set against black, cream and an acid-lime accent. Every claim is backed by a visible artefact (diffs, timelines, code snippets), so the page reads like proof.
+I built a split personality into the brand: a clean grotesk for credibility and a mono pixel face for the "code" moments, set against black, cream and an acid-lime accent. Every claim is backed by a visible artefact (diffs, timelines, code snippets), so the page reads like proof.
 
 ## Outcome
 

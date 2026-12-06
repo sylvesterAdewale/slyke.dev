@@ -1,0 +1,39 @@
+---
+/**
+ * Tool logo from Simple Icons (CC0), drawn in a single colour (currentColor) so every
+ * logo matches the site palette. Add a tool: import its si* export and add a key below.
+ */
+import { siAstro, siClaude, siFigma, siFramer, siNextdotjs, siNodedotjs, siPostgresql, siReact, siRive, siSupabase, siTypescript } from 'simple-icons';
+
+const ICONS = {
+  typescript: siTypescript,
+  nextjs: siNextdotjs,
+  react: siReact,
+  nodejs: siNodedotjs,
+  astro: siAstro,
+  supabase: siSupabase,
+  postgresql: siPostgresql,
+  claude: siClaude,
+  figma: siFigma,
+  framer: siFramer,
+  rive: siRive,
+} as const;
+
+interface Props { icon: keyof typeof ICONS; label: string; size?: number; class?: string; decorative?: boolean }
+const { icon, label, size = 22, class: cls, decorative = false } = Astro.props;
+const path = ICONS[icon].path;
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  {!decorative && <title>{label}</title>}
+  <path d={path} />
+</svg>

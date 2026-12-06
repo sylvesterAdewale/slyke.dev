@@ -28,15 +28,15 @@ gallery:
 
 ## Overview
 
-vela is a palm-launched drone that follows, frames and live-streams its owner: a camera crew that fits in a jacket pocket. Slyke art-directed and designed the product launch site.
+vela is a palm-launched drone that follows, frames and live-streams its owner: a camera crew that fits in a jacket pocket. I art-directed, designed and built the product launch site.
 
 ## The challenge
 
 The page had to feel premium and cinematic while still answering the practical questions: what it does, how it flies and where it streams.
 
-## Our approach
+## My approach
 
-We let photography carry the emotion: a sky-high hero, a rooftop creator story and three full-bleed flight-mode cards. Typography stays quiet and confident, with large statements used as breathing room between images. Specs arrive late, in a compact carousel, once the visitor already wants one.
+I let photography carry the emotion: a sky-high hero, a rooftop creator story and three full-bleed flight-mode cards. Typography stays quiet and confident, with large statements used as breathing room between images. Specs arrive late, in a compact carousel, once the visitor already wants one.
 
 ## Outcome
 

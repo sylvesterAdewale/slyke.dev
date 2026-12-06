@@ -17,7 +17,7 @@ const count = (cat: string) => (cat === 'all' ? work.length : work.filter((p) =>
 
 <Base
   title="Work: case studies in product design, websites & branding"
-  description="Selected case studies from Slyke: product UI/UX, landing pages, marketing websites and brand identities for scale-ups and enterprise products."
+  description="Selected case studies by Slyke, a full-stack engineer who designs: web apps, product UI/UX, landing pages, marketing websites and brand identities."
   jsonLd={[
     collectionPage(work.map((p) => ({ title: p.data.title, path: `/work/${p.id}` }))),
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
@@ -28,7 +28,7 @@ const count = (cat: string) => (cat === 'all' ? work.length : work.filter((p) =>
     <div class="wrap inner">
       <p class="mono eyebrow hero-rise">Work · {work.length} projects</p>
       <h1 class="h1 hero-rise" style="--d:80ms">Latest projects<span class="dot"></span></h1>
-      <p class="lead hero-rise" style="--d:160ms">A selection of recent work across websites, product design, engineering and branding.</p>
+      <p class="lead hero-rise" style="--d:160ms">Recent work across web apps, product design, websites and branding, each one designed and built by me.</p>
       <div class="tabs hero-rise" style="--d:240ms" role="group" aria-label="Filter projects" data-filter>
         {tabs.map((t, i) => (
           <button type="button" data-cat={t.cat} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -52,11 +52,13 @@ const count = (cat: string) => (cat === 'all' ? work.length : work.filter((p) =>
   .head { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
   .head canvas { position: absolute; right: 0; bottom: 0; width: min(42%, 620px); height: 62%; opacity: 0.85; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
   .inner { position: relative; display: grid; gap: 24px; padding-block: clamp(72px, 10vw, 130px); }
-  .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line-2); background: var(--card); border-radius: 999px; justify-self: start; }
-  .tabs button { padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); transition: background-color 0.5s var(--glide), color 0.4s; }
+  .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--hair); background: rgb(127 127 140 / 0.07); border-radius: 12px; justify-self: start; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25); }
+  .tabs button { padding: 8px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: background-color 0.3s var(--glide), color 0.3s, box-shadow 0.3s; }
   .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .tabs button[aria-pressed='true'] { background: var(--card-2); color: var(--ink); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px rgb(255 255 255 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.5); }
+  :global([data-theme='light']) .tabs { box-shadow: none; }
+  :global([data-theme='light']) .tabs button[aria-pressed='true'] { background: #fff; box-shadow: 0 0 0 1px rgb(9 9 11 / 0.08), 0 1px 3px rgb(9 9 11 / 0.1); }
   .tabs sup { font-family: var(--mono); font-size: 9px; margin-left: 4px; opacity: 0.6; }
-  .grid { display: grid; gap: 40px 18px; }
+  .grid { display: grid; gap: 40px 16px; }
   @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
 </style>

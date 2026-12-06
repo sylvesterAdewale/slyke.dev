@@ -1,18 +1,18 @@
 ---
 import { SITE } from '../site.config';
 interface Props { title?: string; lead?: string }
-const { title = "Start with a 30-minute intro call", lead = 'Tell us what you are building. You will get a scope, a timeline and a team within days.' } = Astro.props;
+const { title = "Start with a 30-minute intro call", lead = "Tell me what you're building. You'll get a scope, a timeline and a plan within days." } = Astro.props;
 ---
 
 <section class="cta" aria-labelledby="cta-title">
   <canvas data-pixels="stack" aria-hidden="true"></canvas>
   <div class="wrap inner">
     <p class="mono eyebrow" data-rise>{SITE.availability}</p>
-    <h2 class="h1" id="cta-title" data-rise style="--d:80ms">{title}<span class="dot"></span></h2>
+    <h2 class="h1" id="cta-title" data-rise style="--d:80ms">{title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span class="nb">{part}</span> : part))}<span class="dot"></span></h2>
     <p class="lead" data-rise style="--d:160ms">{lead}</p>
     <div class="actions" data-rise style="--d:240ms">
-      <a href={SITE.bookingUrl} class="btn btn-solid" data-btn>Start a project</a>
-      <a href="/work" class="btn btn-ghost" data-btn>See the work</a>
+      <a href={SITE.bookingUrl} class="btn btn-solid btn-lg" data-btn>Start a project</a>
+      <a href="/work" class="btn btn-ghost btn-lg" data-btn>See my work</a>
     </div>
   </div>
 </section>
@@ -22,7 +22,8 @@ const { title = "Start with a 30-minute intro call", lead = 'Tell us what you ar
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; -webkit-mask-image: linear-gradient(100deg, transparent 22%, #000 72%); mask-image: linear-gradient(100deg, transparent 22%, #000 72%); }
   @media (max-width: 760px) { canvas { -webkit-mask-image: linear-gradient(180deg, transparent 45%, #000 90%); mask-image: linear-gradient(180deg, transparent 45%, #000 90%); } }
   .inner { position: relative; isolation: isolate; display: grid; gap: 26px; padding-block: 120px; }
-  .h1 { max-width: 15ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .h1 { max-width: 17ch; text-wrap: balance; }
+  .nb { white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .inner::before { content: ''; position: absolute; inset: 40px -40px; background: radial-gradient(60% 60% at 30% 50%, var(--veil), transparent 70%); z-index: -1; }
 </style>

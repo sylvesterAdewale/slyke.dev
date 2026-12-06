@@ -5,21 +5,23 @@
  */
 interface Props { name: 'product' | 'engineering' | 'landing' | 'websites' | 'branding' | 'senior' | 'oneteam' | 'speed'; class?: string }
 const { name, class: cls = '' } = Astro.props;
-const L = 'var(--line-3)';
+const L = 'var(--art-line)';
 const A = 'var(--accent)';
+const M = 'var(--soft)'; // secondary marks stay neutral (blue is the only colour)
+const P = 'var(--art-panel)';
 ---
 
 <svg class={`art art-${name} ${cls}`} viewBox="0 0 320 200" fill="none" aria-hidden="true" data-draw>
   {name === 'product' && (
     <>
-      <rect x="20" y="16" width="280" height="168" rx="10" stroke={L} />
+      <rect x="20" y="16" width="280" height="168" rx="10" stroke={L} fill={P} />
       <line x1="20" y1="38" x2="300" y2="38" stroke={L} />
       <circle cx="32" cy="27" r="3" fill="var(--g4)" /><circle cx="42" cy="27" r="3" fill="var(--g4)" /><circle cx="52" cy="27" r="3" fill="var(--g4)" />
       <line x1="84" y1="38" x2="84" y2="184" stroke={L} />
       {[54, 70, 86, 102, 118].map((y, i) => <rect class="pop" style={`--k:${i}`} x="32" y={y} width={i === 1 ? 40 : 34} height="6" rx="3" fill={i === 1 ? A : 'var(--g3)'} />)}
       <rect class="card-in" style="--k:0" x="98" y="52" width="88" height="54" rx="6" stroke={L} />
       <rect class="card-in" style="--k:1" x="198" y="52" width="88" height="54" rx="6" stroke={L} />
-      <polyline points="106,94 120,84 134,88 148,72 162,76 176,62" stroke={A} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="106,94 120,84 134,88 148,72 162,76 176,62" stroke={M} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       <rect class="pop" style="--k:2" x="208" y="64" width="40" height="6" rx="3" fill="var(--g4)" />
       <rect class="pop" style="--k:3" x="208" y="78" width="64" height="12" rx="3" fill="var(--g3)" />
       {[0, 1, 2, 3, 4].map((i) => <rect class="bar" style={`--k:${i}`} x={110 + i * 34} y={170 - [36, 52, 28, 60, 44][i]} width="18" height={[36, 52, 28, 60, 44][i]} rx="3" fill={i === 3 ? A : 'var(--g2)'} />)}
@@ -33,7 +35,7 @@ const A = 'var(--accent)';
 
   {name === 'engineering' && (
     <>
-      <rect x="16" y="20" width="168" height="160" rx="10" stroke={L} />
+      <rect x="16" y="20" width="168" height="160" rx="10" stroke={L} fill={P} />
       <line x1="16" y1="42" x2="184" y2="42" stroke={L} />
       <rect x="26" y="27" width="36" height="8" rx="4" fill="var(--g3)" />
       {[[30, 56, 64], [42, 70, 92], [42, 84, 52], [54, 98, 78], [54, 112, 40], [42, 126, 86], [30, 140, 30], [30, 154, 70]].map(([x, y, w], i) => (
@@ -48,10 +50,10 @@ const A = 'var(--accent)';
       <path id="eng-c" d="M184 130 C 214 130, 214 150, 244 150" stroke={L} />
       <path d="M268 64 L268 88 M268 112 L268 138" stroke={L} stroke-dasharray="3 4" />
       <rect x="244" y="40" width="48" height="24" rx="6" stroke={L} /><text x="268" y="56" class="lbl">API</text>
-      <rect x="252" y="88" width="56" height="24" rx="6" stroke={A} /><text x="280" y="104" class="lbl acc">DB</text>
+      <rect x="252" y="88" width="56" height="24" rx="6" stroke={M} fill={P} /><text x="280" y="104" class="lbl mnt">DB</text>
       <rect x="244" y="138" width="48" height="24" rx="6" stroke={L} /><text x="268" y="154" class="lbl">EDGE</text>
       {['eng-a', 'eng-b', 'eng-c'].map((id, i) => (
-        <circle r="3" fill={A}>
+        <circle r="3" fill={i === 1 ? M : A}>
           <animateMotion dur={`${2.2 + i * 0.4}s`} begin={`${i * 0.5}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1">
             <mpath href={`#${id}`} />
           </animateMotion>
@@ -62,7 +64,7 @@ const A = 'var(--accent)';
 
   {name === 'landing' && (
     <>
-      <rect x="40" y="12" width="240" height="112" rx="10" stroke={L} />
+      <rect x="40" y="12" width="240" height="112" rx="10" stroke={L} fill={P} />
       <line x1="40" y1="30" x2="280" y2="30" stroke={L} />
       <rect x="140" y="18" width="80" height="6" rx="3" fill="var(--g2)" />
       <rect class="pop" style="--k:0" x="96" y="46" width="128" height="10" rx="5" fill="var(--g5)" />
@@ -76,12 +78,12 @@ const A = 'var(--accent)';
       <path id="fun-2" d="M210 124 L190 150 L170 172 L162 192" stroke="none" />
       <path id="fun-3" d="M160 124 L160 192" stroke="none" />
       {['fun-1', 'fun-2', 'fun-3', 'fun-1', 'fun-2'].map((id, i) => (
-        <circle r="2.5" fill={i % 2 ? 'var(--soft)' : A}>
+        <circle r="2.5" fill={i % 2 ? M : A}>
           <animateMotion dur="2.4s" begin={`${i * 0.45}s`} repeatCount="indefinite"><mpath href={`#${id}`} /></animateMotion>
           <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin={`${i * 0.45}s`} repeatCount="indefinite" />
         </circle>
       ))}
-      <text x="262" y="174" class="lbl acc" text-anchor="start">+38%</text>
+      <text x="262" y="174" class="lbl mnt" text-anchor="start">+38%</text>
     </>
   )}
 
@@ -99,7 +101,7 @@ const A = 'var(--accent)';
       {[30, 82, 210, 236, 262].map((x, i) => <rect class="node" style={`--k:${i + 4}`} x={x} y="124" width="28" height="34" rx="4" stroke={L} />)}
       {[30, 82, 210, 236, 262].map((x, i) => <rect class="pop" style={`--k:${i + 6}`} x={x + 5} y="130" width="18" height="4" rx="2" fill="var(--g4)" />)}
       <rect class="scan" x="20" y="168" width="280" height="2" rx="1" fill={A} />
-      <text x="160" y="190" class="lbl">CMS · 24 PAGES · PUBLISHED</text>
+      <text x="160" y="190" class="lbl">CMS · 24 PAGES · <tspan class="mnt">PUBLISHED</tspan></text>
     </>
   )}
 
@@ -117,7 +119,7 @@ const A = 'var(--accent)';
       <path d="M136 52 C 128 38, 92 34, 84 56 C 76 78, 140 84, 136 116 C 132 144, 88 146, 80 128" stroke={A} stroke-width="9" stroke-linecap="round" />
       <circle class="handle" cx="136" cy="52" r="3.5" fill="var(--bg)" stroke="var(--ink)" />
       <circle class="handle" cx="80" cy="128" r="3.5" fill="var(--bg)" stroke="var(--ink)" />
-      {[[222, '#0a5cfe'], [252, 'var(--ink)'], [282, 'var(--g4)']].map(([x, c], i) => (
+      {[[222, 'var(--accent)'], [252, 'var(--g5)'], [282, 'var(--ink)']].map(([x, c], i) => (
         <rect class="swatch" style={`--k:${i}`} x={x as number} y="30" width="24" height="56" rx="5" fill={c as string} />
       ))}
       <text x="222" y="116" class="type-aa">Aa</text>
@@ -146,7 +148,7 @@ const A = 'var(--accent)';
       <path d="M40 150 L200 150" stroke={A} stroke-width="2" class="sweep" />
       <text x="40" y="172" class="lbl dim" text-anchor="start">KICK-OFF</text>
       <text x="200" y="172" class="lbl" text-anchor="end">LAUNCH</text>
-      <text x="240" y="176" class="lbl acc">SAME PEOPLE</text>
+      <text x="240" y="176" class="lbl acc">SAME PERSON</text>
     </>
   )}
 
@@ -159,7 +161,7 @@ const A = 'var(--accent)';
       <text x="216" y="100" class="lbl">CODE</text>
       <text x="160" y="100" class="lbl acc">SLYKE</text>
       <path d="M60 176 L260 176" stroke={L} />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect class="tick" style={`--k:${i}`} x={64 + i * 25} y="168" width="14" height="4" rx="2" fill={i % 2 ? 'var(--g4)' : A} />)}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect class="tick" style={`--k:${i}`} x={64 + i * 25} y="168" width="14" height="4" rx="2" fill={i % 2 ? M : A} />)}
     </>
   )}
 
@@ -175,7 +177,7 @@ const A = 'var(--accent)';
       <g class="needle"><line x1="140" y1="140" x2="140" y2="78" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" /></g>
       <circle cx="140" cy="140" r="6" fill="var(--ink)" />
       <text x="60" y="160" class="lbl dim">MONTHS</text>
-      <text x="220" y="160" class="lbl acc">DAYS</text>
+      <text x="220" y="160" class="lbl mnt">DAYS</text>
       {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
         <>
           <rect class="day" style={`--k:${i}`} x={246 + (i % 2) * 30} y={22 + Math.floor(i / 2) * 26} width="24" height="20" rx="4" stroke={L} />
@@ -190,7 +192,10 @@ const A = 'var(--accent)';
   .art { width: 100%; height: auto; overflow: visible; }
   .art :global(text) { font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; fill: var(--muted-2); }
   .art .lbl { text-anchor: middle; }
-  .art .acc { fill: var(--accent); }
+  .art .acc { fill: var(--accent-ink); }
+  .art .mnt { fill: var(--soft); }
+  /* 21st-style light: coloured marks glow softly (filter defined once in Base.astro) */
+  .art :global([fill='var(--accent)']), .art :global([stroke='var(--accent)']) { filter: url(#art-glow); }
   .art .dim { fill: var(--faint); }
   .art .ln { fill: var(--g4); font-size: 6px; }
   .art .type-aa { font-family: var(--sans); font-size: 30px; fill: var(--ink); letter-spacing: -0.04em; }
@@ -231,6 +236,6 @@ const A = 'var(--accent)';
   .needle { transform-origin: 140px 140px; animation: needle 4.5s var(--expo) infinite; }
   @keyframes needle { 0% { transform: rotate(-90deg); } 50%, 100% { transform: rotate(76deg); } }
   .day:nth-of-type(n) { animation: day 4.5s step-end infinite; animation-delay: calc(var(--k) * 0.25s); }
-  @keyframes day { 0%, 40% { stroke: var(--line-3); fill: transparent; } 50%, 100% { stroke: var(--accent); fill: rgb(10 92 254 / 0.15); } }
+  @keyframes day { 0%, 40% { stroke: var(--art-line); fill: transparent; } 50%, 100% { stroke: var(--accent); fill: rgb(10 92 254 / 0.18); } }
   @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } }
 </style>

@@ -34,7 +34,7 @@ gallery:
 
 ## Overview
 
-CandleCraft teaches people to trade by making them **do** it. It replays real market data as short, game-like drills where you spot a setup, mark it and take the trade without risking money. Slyke designed the product's game UI and the marketing site that sells it.
+CandleCraft teaches people to trade by making them **do** it. It replays real market data as short, game-like drills where you spot a setup, mark it and take the trade without risking money. I designed the product's game UI and the marketing site that sells it.
 
 ## The challenge
 
@@ -44,11 +44,11 @@ Trading education is a crowded, low-trust market dominated by course videos and 
 - Show the real interface instead of abstract illustrations
 - Design a game mode that feels fast and rewarding without looking like a casino
 
-## Our approach
+## My approach
 
-We led with the product. The hero places a live candlestick chart next to the headline, and almost every section carries a working slice of UI (replay controls, setup cards, leaderboards), so the page doubles as a product tour.
+I led with the product. The hero places a live candlestick chart next to the headline, and almost every section carries a working slice of UI (replay controls, setup cards, leaderboards), so the page doubles as a product tour.
 
-For the app we designed **Rush**, a timed game mode: big LONG / SHORT actions, round objectives, a live league table and a P&L burst on every win. A strict dark palette with green/red market semantics keeps it feeling like a trading terminal, not a toy.
+For the app I designed **Rush**, a timed game mode: big LONG / SHORT actions, round objectives, a live league table and a P&L burst on every win. A strict dark palette with green/red market semantics keeps it feeling like a trading terminal, not a toy.
 
 ## Outcome
 

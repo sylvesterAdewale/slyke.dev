@@ -3,24 +3,23 @@ import { FAQ, SERVICES, SITE } from '../site.config';
 const abs = (p: string) => new URL(p, SITE.url).href;
 export const ORG_ID = `${SITE.url}/#org`;
 
+/** The site owner: a Person (portfolio), keyed as ORG_ID so existing references keep resolving. */
 export const organization = () => ({
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Person',
   '@id': ORG_ID,
-  name: SITE.name,
-  legalName: SITE.legalName,
+  name: SITE.person,
+  alternateName: SITE.name,
+  jobTitle: SITE.jobTitle,
   url: SITE.url,
-  logo: abs('/favicon.svg'),
   image: abs('/og.png'),
   description: SITE.description,
-  slogan: SITE.tagline,
   email: SITE.email,
-  areaServed: 'Worldwide',
-  knowsAbout: ['Product design', 'UI/UX design', 'Design systems', 'Web development', 'Full-stack engineering', 'Branding', 'Landing pages', 'Astro', 'Next.js', 'React Native'],
+  knowsAbout: ['Full-stack engineering', 'Web development', 'TypeScript', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'React Native', 'Product design', 'UI/UX design', 'Design systems', 'Landing pages', 'Branding'],
   sameAs: Object.values(SITE.socials).filter((u) => !/\.com\/$/.test(u)),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Design & engineering services',
+    name: 'Engineering & design services',
     itemListElement: SERVICES.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.title, description: s.body, provider: { '@id': ORG_ID } },

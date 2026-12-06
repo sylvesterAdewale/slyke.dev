@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.astro';
 import Cta from '../components/Cta.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 import { PRINCIPLES, SERVICES, SITE, STACK } from '../site.config';
 import { breadcrumbs } from '../lib/schema';
 ---
 
 <Base
-  title="About: a senior design & engineering partner"
-  description="Slyke is a senior, multidisciplinary design and engineering partner. One team for product UI/UX, websites, branding and full-stack builds, embedded with scale-ups and enterprise teams."
+  title="About: a full-stack engineer who designs"
+  description="Slyke is a full-stack software engineer who is intentional about design. Product UI/UX, web apps and websites, designed and built end to end by one person."
   jsonLd={[
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
     { '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${SITE.name}`, url: new URL('/about', SITE.url).href, about: { '@id': `${SITE.url}/#org` } },
@@ -16,17 +17,17 @@ import { breadcrumbs } from '../lib/schema';
 >
   <section class="head wrap">
     <p class="mono eyebrow hero-rise">About</p>
-    <h1 class="h1 hero-rise" style="--d:80ms">One senior team. <span class="muted">Design to production.</span></h1>
+    <h1 class="h1 hero-rise" style="--d:80ms">One engineer. <span class="muted">Design to production.</span></h1>
   </section>
 
   <section class="section">
     <div class="wrap two">
       <div class="prose" data-rise>
-        <p><strong>{SITE.name} is a design and engineering partner for scale-ups and enterprise products.</strong> We plug into in-house teams to ship high-fidelity product design, interactive websites and production-grade code, without the overhead of hiring.</p>
-        <p>Most agencies hand work off to juniors or split design and development across vendors. We do the opposite: one senior, multidisciplinary team runs the whole thing end to end, from first sketch to deployed product.</p>
-        <p>We are small on purpose. A handful of projects at a time means every client gets direct access to the people doing the work, daily progress in Slack and decisions made in hours.</p>
+        <p><strong>I'm {SITE.name}, a full-stack software engineer who is intentional about design.</strong> I build web apps, product interfaces and marketing sites end to end, and I care as much about how they feel as how they are built.</p>
+        <p>Most projects split design and development across people or vendors, and something always gets lost in the hand-off. I do both, so the decisions made in Figma survive all the way to production, and the code underneath is typed, tested and easy to extend.</p>
+        <p>I keep my roster small on purpose. A few projects at a time means you get direct access to me, daily progress in Slack and decisions made in hours.</p>
       </div>
-      <div class="art-col" data-rise style="--d:120ms"><Art name="oneteam" /></div>
+      <div class="art-col box" data-rise style="--d:120ms"><div class="well"><Art name="oneteam" /></div></div>
     </div>
   </section>
 
@@ -54,8 +55,8 @@ import { breadcrumbs } from '../lib/schema';
         <ul role="list" class="caps">{SERVICES.map((s) => <li><a href={`/#${s.slug}`}><span class="mono">{s.id}</span>{s.title}<span aria-hidden="true">→</span></a></li>)}</ul>
       </div>
       <div data-rise style="--d:120ms">
-        <p class="mono eyebrow">Tools we ship with</p>
-        <ul role="list" class="tools">{STACK.map((t) => <li class="chip">{t}</li>)}</ul>
+        <p class="mono eyebrow">Tools I ship with</p>
+        <ul role="list" class="tools">{STACK.map((t) => <li class="chip"><ToolIcon icon={t.icon} label={t.name} size={15} decorative />{t.name}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -68,11 +69,12 @@ import { breadcrumbs } from '../lib/schema';
   .head .h1 { max-width: 16ch; }
   .two { display: grid; gap: 56px; }
   @media (min-width: 960px) { .two { grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: center; } }
-  .art-col { padding: 24px; border: 1px solid var(--line); background: var(--card); }
+  .art-col .well { padding: 28px 22px; }
   .pr { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .pr > div { padding: 28px; display: grid; gap: 14px; }
   .pr dt { display: grid; gap: 12px; }
   .caps { list-style: none; padding: 0; margin-top: 18px; border-top: 1px solid var(--line); }
+  .caps a:hover { color: var(--accent-ink); }
   .caps a { display: grid; grid-template-columns: 44px 1fr auto; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -0.03em; align-items: baseline; }
   .caps a span:last-child { transition: transform 0.5s var(--spring); }
   .caps a:hover span:last-child { transform: translateX(6px); }

@@ -5,10 +5,13 @@
 import { reducedMotion } from './pixels';
 
 const CELL = 5;
-const PAL: [number, number, number][] = [[6, 62, 190], [8, 76, 224], [10, 92, 254], [52, 124, 255]];
-const col = (t: number) => {
+type RGB = [number, number, number];
+/** ghost buttons flood in Slyke blue; solid (already blue) buttons flood deeper, toward indigo */
+const PAL: RGB[] = [[6, 62, 190], [8, 76, 224], [10, 92, 254], [52, 124, 255]];
+const DEEP: RGB[] = [[3, 22, 92], [5, 38, 150], [7, 56, 196], [30, 60, 214]];
+const col = (t: number, pal: RGB[]) => {
   const x = Math.min(0.999, Math.max(0, t)) * 3, i = Math.floor(x), f = x - i;
-  return PAL[i].map((v, k) => Math.round(v + (PAL[i + 1][k] - v) * f)).join(',');
+  return pal[i].map((v, k) => Math.round(v + (pal[i + 1][k] - v) * f)).join(',');
 };
 
 function label(text: string) {
@@ -38,6 +41,7 @@ export function armButton(btn: HTMLElement) {
   canvas.setAttribute('aria-hidden', 'true');
   btn.append(canvas, label(text));
   const ctx = canvas.getContext('2d')!;
+  const pal = btn.classList.contains('btn-solid') ? DEEP : PAL;
   let w = 0, h = 0, cols = 0, rows = 0;
   let fill = new Float32Array(), seed = new Float32Array();
   let hot = false, px = 0, py = 0, t0 = 0, running = false;
@@ -65,7 +69,7 @@ export function armButton(btn: HTMLElement) {
         if (fill[i] < 0.02) { fill[i] = 0; continue; }
         any = true;
         const sz = CELL * (0.35 + 0.65 * fill[i]) + 0.2, o = (CELL - sz) / 2;
-        ctx.fillStyle = `rgba(${col(c / cols * 0.6 + r / rows * 0.4)},${fill[i]})`;
+        ctx.fillStyle = `rgba(${col(c / cols * 0.6 + r / rows * 0.4, pal)},${fill[i]})`;
         ctx.fillRect(c * CELL + o, r * CELL + o, sz, sz);
       }
     if (any || hot) requestAnimationFrame(frame); else running = false;

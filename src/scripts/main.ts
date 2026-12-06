@@ -67,7 +67,7 @@ const syncTheme = () => {
   const light = root.dataset.theme === 'light';
   themeBtn?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
   themeBtn?.setAttribute('aria-pressed', String(light));
-  themeMeta?.setAttribute('content', light ? '#f6f6f3' : '#121212');
+  themeMeta?.setAttribute('content', light ? '#ffffff' : '#121212');
 };
 syncTheme();
 themeBtn?.addEventListener('click', () => {

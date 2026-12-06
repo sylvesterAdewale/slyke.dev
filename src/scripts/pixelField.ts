@@ -5,6 +5,7 @@
 import { fit, profile, reducedMotion, rgb } from './pixels';
 
 const CELL = 14;
+const SIZE = 12.6; // 1.4px gutters between cells, matching the hero grid
 type Shape = (c: number, r: number, up: number, s: number) => boolean;
 
 function shape(mode: string, cols: number, rows: number): Shape {
@@ -66,19 +67,20 @@ export function initPixelField(canvas: HTMLCanvasElement) {
     ctx.clearRect(0, 0, w, h);
     for (let r = 0; r < rows; r++) {
       const up = (rows - 1 - r) / rows;
-      ctx.fillStyle = rgb(r / rows * 1.1 - 0.05);
+      const row = rgb(r / rows * 0.9 - 0.12);
+      ctx.fillStyle = row;
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
         if (done) {
           const p = (t - tw[i]) / 1300, pulse = p >= 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
           const a = on![i] ? 1 - pulse : pulse;
           if (a < 0.02) continue;
-          ctx.globalAlpha = a; ctx.fillRect(c * CELL + 0.05, r * CELL + 0.05, 13.9, 13.9);
+          ctx.globalAlpha = a; ctx.fillRect(c * CELL + 0.7, r * CELL + 0.7, SIZE, SIZE);
           continue;
         }
         const lv = up + seed[i] * 0.25;
         if (!on![i] || lv > grow) continue;
-        const a = Math.min(1, (grow - lv) / 0.12), s = 13.9 * (0.4 + 0.6 * a), o = (CELL - s) / 2;
+        const a = Math.min(1, (grow - lv) / 0.12), s = SIZE * (0.4 + 0.6 * a), o = (CELL - s) / 2;
         ctx.globalAlpha = a; ctx.fillRect(c * CELL + o, r * CELL + o, s, s);
       }
     }

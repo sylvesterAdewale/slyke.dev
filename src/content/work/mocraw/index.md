@@ -29,15 +29,15 @@ gallery:
 
 ## Overview
 
-mocraw is built for on-chain traders who juggle dozens of wallets across browser extensions and spreadsheets. It brings every wallet, swap and bridge into one Solana-native app. Slyke designed the mobile UI patterns and the launch site.
+mocraw is built for on-chain traders who juggle dozens of wallets across browser extensions and spreadsheets. It brings every wallet, swap and bridge into one Solana-native app. I designed the mobile UI patterns and built the launch site.
 
 ## The challenge
 
 Crypto products tend to look either intimidating or untrustworthy. mocraw needed to feel **calm, secure and fast**: approachable enough for a new trader, dense enough for someone managing 120 wallets.
 
-## Our approach
+## My approach
 
-We paired a light, airy layout and a serif/sans headline mix with precise, data-rich UI. Every feature card contains a real interface fragment (balances, swap tickets, alerts), so visitors see the product in every card.
+I paired a light, airy layout and a serif/sans headline mix with precise, data-rich UI. Every feature card contains a real interface fragment (balances, swap tickets, alerts), so visitors see the product in every card.
 
 A single dark "How it works" band breaks the rhythm and walks through the five-step flow, before pricing and a gradient CTA bring the page back to the app's signature balance card.
 

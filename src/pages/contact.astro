@@ -11,7 +11,7 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
 
 <Base
   title="Start a project"
-  description={`Tell Slyke what you're building. Get a scope, timeline and quote within one business day. Email ${SITE.email}.`}
+  description={`Tell me what you're building. Get a scope, timeline and quote within one business day. Email ${SITE.email}.`}
   jsonLd={[
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
     { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Start a project', url: new URL('/contact', SITE.url).href, about: { '@id': `${SITE.url}/#org` } },
@@ -21,14 +21,14 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
     <div class="side">
       <p class="mono eyebrow hero-rise">{SITE.availability}</p>
       <h1 class="h1 hero-rise" style="--d:80ms">Start a project<span class="dot"></span></h1>
-      <p class="lead hero-rise" style="--d:160ms">Share a few details and we'll come back with next steps, a rough timeline and a quote. {SITE.replyTime}.</p>
+      <p class="lead hero-rise" style="--d:160ms">Share a few details and I'll come back with next steps, a rough timeline and a quote. {SITE.replyTime}.</p>
       <dl class="direct hero-rise" style="--d:240ms">
         <div><dt class="mono">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         <div><dt class="mono">Based</dt><dd>{SITE.location}</dd></div>
       </dl>
     </div>
 
-    <form class="form hero-rise" style="--d:200ms" method="post" action={action} data-email={SITE.formEndpoint ? undefined : SITE.email} data-brief>
+    <form class="form box hero-rise" style="--d:200ms" method="post" action={action} data-email={SITE.formEndpoint ? undefined : SITE.email} data-brief>
       <fieldset>
         <legend class="mono">What do you need?</legend>
         <div class="opts">{types.map((t) => <label><input type="checkbox" name="type" value={t} /><span>{t}</span></label>)}</div>
@@ -46,8 +46,8 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
         <label class="field"><span class="mono">Work email</span><input type="email" name="email" autocomplete="email" required /></label>
       </div>
       <label class="field"><span class="mono">Company / product</span><input name="company" autocomplete="organization" /></label>
-      <label class="field"><span class="mono">Tell us about it</span><textarea name="message" rows="5" required placeholder="What are you building, and what does success look like?"></textarea></label>
-      <button type="submit" class="btn btn-solid" data-btn>Send brief</button>
+      <label class="field"><span class="mono">Tell me about it</span><textarea name="message" rows="5" required placeholder="What are you building, and what does success look like?"></textarea></label>
+      <button type="submit" class="btn btn-solid btn-lg" data-btn>Send brief</button>
     </form>
   </section>
 </Base>
@@ -80,19 +80,19 @@ const action = SITE.formEndpoint || `mailto:${SITE.email}`;
   .side { display: grid; gap: 24px; }
   .direct { display: grid; gap: 18px; margin-top: 12px; }
   .direct dd { font-size: 18px; margin-top: 4px; }
-  .form { display: grid; gap: 26px; padding: clamp(24px, 3vw, 40px); background: var(--card); border: 1px solid var(--line); }
+  .form { display: grid; gap: 26px; padding: clamp(24px, 3vw, 40px); overflow: visible; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; }
   .opts input { position: absolute; opacity: 0; pointer-events: none; }
-  .opts span { display: inline-block; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line-3); font-size: 14px; cursor: pointer; transition: all 0.3s; }
-  .opts label:hover span { border-color: var(--soft); }
-  .opts input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opts span { display: inline-block; padding: 9px 13px; border-radius: 9px; font-size: 14px; font-weight: 500; cursor: pointer; background: rgb(127 127 140 / 0.08); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px rgb(255 255 255 / 0.04); transition: background-color 0.25s, box-shadow 0.25s, color 0.25s; }
+  .opts label:hover span { background: rgb(127 127 140 / 0.14); }
+  .opts input:checked + span { background: var(--accent); color: #fff; box-shadow: inset 0 1px #ffffff38, 0 6px 16px -8px rgb(10 92 254 / 0.7); }
   .opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
   .row { display: grid; gap: 26px; }
   @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
   .field { display: grid; gap: 10px; }
-  .field input, .field textarea { background: transparent; border: 0; border-bottom: 1px solid var(--line-3); padding: 10px 0; font-size: 17px; outline: none; transition: border-color 0.3s; resize: vertical; }
-  .field input:focus, .field textarea:focus { border-color: var(--accent); }
+  .field input, .field textarea { background: rgb(127 127 140 / 0.06); border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair); padding: 11px 13px; font-size: 16px; outline: none; transition: box-shadow 0.25s; resize: vertical; }
+  .field input:focus, .field textarea:focus { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px rgb(10 92 254 / 0.2); }
   .field textarea::placeholder { color: var(--faint); }
   .form .btn { justify-self: start; }
 </style>

@@ -118,7 +118,7 @@ const meta = [
     </section>
   )}
 
-  <Cta title="Want results like this?" />
+  <Cta title="Want a product built like this?" />
 </Base>
 
 <style>
@@ -128,10 +128,10 @@ const meta = [
   .crumbs a:hover { color: var(--ink); }
   .crumbs [aria-current] { color: var(--soft); }
   .cs-tabs { display: flex; gap: 4.5px; flex-wrap: wrap; }
-  .cs-tabs span { padding: 8px 13px 7px; border-radius: 12px 12px 0 0; background: var(--card-2); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: inset 0 2px 0 var(--pc); }
-  .cs-head .h1 { font-size: clamp(56px, 10vw, 160px); }
-  .cs-cover { background: var(--card-2); border-radius: 28px; padding: 6px; overflow: hidden; }
-  .cs-cover :global(img) { width: 100%; border-radius: 22px; aspect-ratio: 1600 / 1150; object-fit: cover; object-position: top; }
+  .cs-tabs span { padding: 8px 12px 7px; border-radius: 11px 11px 0 0; background: var(--card); border: 1px solid var(--hair); border-bottom: 0; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: inset 0 2px 0 var(--pc); }
+  .cs-head .h1 { font-size: clamp(42px, 10vw, 156px); max-width: 100%; overflow-wrap: anywhere; }
+  .cs-cover { background: var(--card); border: 1px solid var(--hair); border-radius: 24px; padding: 8px; overflow: hidden; box-shadow: var(--shadow-rest); }
+  .cs-cover :global(img) { width: 100%; border-radius: 16px; aspect-ratio: 1600 / 1150; object-fit: cover; object-position: top; }
 
   .cs-meta { margin: clamp(40px, 6vw, 72px) 0; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .cs-meta > div { padding: 22px 24px; display: grid; gap: 8px; }
@@ -148,14 +148,14 @@ const meta = [
 
   .cs-hl { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: clamp(56px, 8vw, 110px); }
   .cs-hl > div { padding: 32px 28px; display: grid; gap: 10px; }
-  .hl-v { font-size: clamp(44px, 5vw, 72px); font-weight: 500; letter-spacing: -0.06em; line-height: 1; color: var(--pc-ink); }
+  .hl-v { font-size: clamp(44px, 5vw, 72px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--pc-ink); }
 
   .cs-gallery { display: grid; gap: clamp(40px, 6vw, 88px); padding-bottom: clamp(72px, 10vw, 140px); border-bottom: 1px solid var(--line); }
   .shot { display: grid; gap: 16px; }
   .shot.inset { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-  .shot.inset .shot-frame { background: var(--card-2); border-radius: 24px; padding: 6px; }
+  .shot.inset .shot-frame { background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-card); padding: 8px; box-shadow: var(--shadow-rest); }
   .shot-frame :global(picture) { display: block; overflow: hidden; }
-  .shot.inset :global(picture) { border-radius: 18px; }
+  .shot.inset :global(picture) { border-radius: var(--r-well); }
   .shot.inset :global(img) { width: 100%; }
   .shot.full .shot-frame { border-block: 1px solid var(--line); overflow: hidden; }
   .shot.full :global(img) { width: 100%; }

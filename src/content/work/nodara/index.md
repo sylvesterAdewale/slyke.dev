@@ -28,15 +28,15 @@ gallery:
 
 ## Overview
 
-nodara gives AI and mobile teams instant access to high-end GPUs and real cloud Android phones, without procurement cycles. Slyke designed the marketing site that introduces both products under one brand.
+nodara gives AI and mobile teams instant access to high-end GPUs and real cloud Android phones, without procurement cycles. I designed and built the marketing site that introduces both products under one brand.
 
 ## The challenge
 
 Infrastructure buyers are sceptical and technical. The page had to explain **two** products (GPU compute and device farms) without diluting either, and make per-second billing feel tangible.
 
-## Our approach
+## My approach
 
-We moved from a bright, technical hero into a deep-navy product story, so the page *feels* like moving from marketing into the console. Big numeric claims (<60s, per-second, one console) replace paragraphs, and lit product cards show the actual instance and device pickers.
+I moved from a bright, technical hero into a deep-navy product story, so the page *feels* like moving from marketing into the console. Big numeric claims (<60s, per-second, one console) replace paragraphs, and lit product cards show the actual instance and device pickers.
 
 ## Outcome
 

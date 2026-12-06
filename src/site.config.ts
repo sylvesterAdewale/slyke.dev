@@ -5,16 +5,17 @@
 
 export const SITE = {
   name: 'Slyke',
-  legalName: 'Slyke Studio',
+  person: 'Sylvester Adewale', // ← your full name (feeds the Person JSON-LD)
+  jobTitle: 'Full-stack software engineer',
   url: 'https://slyke.dev', // ← change to your real domain
-  title: 'Slyke | Design & engineering partner for scale-ups and enterprise products',
+  title: 'Slyke | Full-stack software engineer with an eye for design',
   description:
-    'Slyke is a senior design and engineering partner for scale-ups and enterprise teams. Product UI/UX, landing pages, websites, branding and full-stack builds, from Figma to production.',
-  tagline: 'Design & engineering partner for scale-ups and enterprise products.',
+    'Slyke is a full-stack software engineer who is intentional about design. Web apps, product UI/UX, landing pages and websites, designed and built end to end, from Figma to production.',
+  tagline: 'Full-stack software engineer, intentional about design.',
   locale: 'en',
   email: 'hello@slyke.dev', // ← change
   bookingUrl: '/contact',
-  availability: 'Booking 2 new projects for Q1 2027',
+  availability: 'Taking 2 new projects for Q1 2027',
   location: 'Remote · working worldwide',
   replyTime: 'Replies within 1 business day',
   socials: {
@@ -36,17 +37,20 @@ export const NAV = [
 ];
 
 export const HERO = {
-  eyebrow: 'Design × Engineering studio',
-  title: ['Design & engineering', 'for products that scale'],
-  lead: 'Slyke works as an extension of your in-house team, shipping high-fidelity product design, interactive websites and production-grade code for scale-ups and enterprise products.',
+  eyebrow: 'Full-stack engineer · Design-minded',
+  /** How the name is said: shown as IPA, spoken by the browser's voice on click */
+  ipa: '/sliːk/',
+  sayAs: 'sleek',
+  title: ['I engineer products', 'that feel designed'],
+  lead: 'I design the interface, write the code and ship it to production, so what you approve in Figma is exactly what your users get.',
   chips: [
+    'Web apps',
     'Product UI/UX',
     'Design systems',
+    'APIs & databases',
     'Landing pages',
     'Marketing sites',
-    'Web apps',
     'Mobile apps',
-    'Brand identity',
     'Figma → Next.js',
     'Dashboards',
     'Motion & interaction',
@@ -54,25 +58,25 @@ export const HERO = {
 };
 
 export const STATS = [
-  { value: 100, suffix: '%', label: 'Senior talent on every project' },
+  { value: 100, suffix: '%', label: 'Of the work done by me, no hand-offs' },
   { value: 7, suffix: ' days', label: 'From first call to first deliverable' },
-  { value: 1, suffix: ' team', label: 'Design and code under one roof' },
+  { value: 1, suffix: ' person', label: 'Design and engineering, same hands' },
 ];
 
+/** Tools I build with. `icon` is a key in src/components/ToolIcon.astro (Simple Icons, rendered one colour). */
 export const STACK = [
-  'Figma',
-  'Framer',
-  'Webflow',
-  'Astro',
-  'Next.js',
-  'React Native',
-  'TypeScript',
-  'Supabase',
-  'PostgreSQL',
-  'Rive',
-  'Jitter',
-  'After Effects',
-];
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Next.js', icon: 'nextjs' },
+  { name: 'React Native', icon: 'react' },
+  { name: 'Node.js', icon: 'nodejs' },
+  { name: 'Astro', icon: 'astro' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Claude', icon: 'claude' },
+  { name: 'Figma', icon: 'figma' },
+  { name: 'Framer', icon: 'framer' },
+  { name: 'Rive', icon: 'rive' },
+] as const;
 
 export const TICKER = [
   'research',
@@ -92,22 +96,22 @@ export const TICKER = [
 export const DIFFERENCE = [
   {
     id: 'D/01',
-    title: 'Senior people, start to finish',
-    body: 'No hand-offs to juniors. The people you meet on the first call are the people pushing pixels and shipping code.',
-    vs: ['Junior hand-offs', 'Senior only'],
+    title: 'One person, start to finish',
+    body: 'No hand-offs to juniors or subcontractors. The person on the first call is the one designing the screens and writing the code.',
+    vs: ['Hand-off chain', 'Same person'],
     art: 'senior',
   },
   {
     id: 'D/02',
-    title: 'Design and code, one team',
-    body: 'One multidisciplinary crew owns UX, UI, motion and engineering, so nothing gets lost between vendors.',
-    vs: ['Split vendors', 'One team'],
+    title: 'Design and code, one head',
+    body: 'I design with the build in mind and build with the design in mind, so nothing gets lost between a designer and a developer.',
+    vs: ['Split vendors', 'One engineer'],
     art: 'oneteam',
   },
   {
     id: 'D/03',
     title: 'Days to start, not months',
-    body: 'Skip the hiring cycle. We kick off within days, work in parallel and share progress daily in your Slack.',
+    body: 'Skip the hiring cycle. I can kick off within days and share progress daily in your Slack.',
     vs: ['3-month hire', 'Kick-off this week'],
     art: 'speed',
   },
@@ -116,28 +120,28 @@ export const DIFFERENCE = [
 export const SERVICES = [
   {
     id: '01',
-    slug: 'product-design',
-    title: 'Product UI/UX',
-    headline: 'Interfaces that are simple to use and easy to build',
-    body: 'Research, flows and pixel-perfect Figma for web apps, mobile apps and dashboards, designed with engineering constraints in mind from day one.',
-    tags: ['Web apps', 'Mobile apps', 'Dashboards', 'Design systems', 'Desktop apps'],
-    art: 'product',
+    slug: 'engineering',
+    title: 'Full-stack engineering',
+    headline: 'From Figma to production, properly engineered',
+    body: 'I take products from design file to deployed: typed, tested and documented, with a sensible architecture and no template shortcuts.',
+    tags: ['Next.js', 'TypeScript', 'Node.js', 'APIs', 'Supabase', 'PostgreSQL'],
+    art: 'engineering',
   },
   {
     id: '02',
-    slug: 'engineering',
-    title: 'Full-stack engineering',
-    headline: 'From Figma to production, written by seniors',
-    body: 'We take products from design file to deployed: typed, tested and documented. No templates and no AI slop.',
-    tags: ['Next.js', 'TypeScript', 'Node.js', 'React Native', 'Supabase', 'PostgreSQL'],
-    art: 'engineering',
+    slug: 'product-design',
+    title: 'Product UI/UX',
+    headline: 'Interfaces that are simple to use and easy to build',
+    body: 'Research, flows and pixel-perfect Figma for web apps, mobile apps and dashboards. I design with engineering constraints in mind, because I am the one building it.',
+    tags: ['Web apps', 'Mobile apps', 'Dashboards', 'Design systems', 'Desktop apps'],
+    art: 'product',
   },
   {
     id: '03',
     slug: 'landing-pages',
     title: 'Landing pages',
-    headline: 'Conversion-focused launch pages for SaaS and tech',
-    body: 'Conversion-focused pages for SaaS and tech with custom visuals, motion and interaction, built to load fast and rank.',
+    headline: 'Launch pages for SaaS and tech products',
+    body: 'Custom visuals, motion and interaction on a page that loads fast, ranks well and makes the product easy to understand.',
     tags: ['Marketing pages', 'Waitlists', 'Product pages', 'Rive', 'Lottie'],
     art: 'landing',
   },
@@ -146,8 +150,8 @@ export const SERVICES = [
     slug: 'websites',
     title: 'Full websites',
     headline: 'Custom sites your team can edit',
-    body: 'Marketing and CMS websites built from scratch in Framer, Webflow, Astro or Next.js, handed over with a CMS your team owns.',
-    tags: ['Framer', 'Webflow', 'Astro', 'Next.js', 'Sanity', 'CMS'],
+    body: 'Marketing and CMS websites built from scratch in Astro, Next.js, Framer or Webflow, handed over with a CMS your team owns.',
+    tags: ['Astro', 'Next.js', 'Framer', 'Webflow', 'Sanity', 'CMS'],
     art: 'websites',
   },
   {
@@ -172,7 +176,7 @@ export const PROCESS = [
     num: '01',
     when: 'Week 1',
     title: 'Trial sprint',
-    body: 'A paid, low-risk first week. Meet the team, see the process and get real deliverables before committing to more.',
+    body: 'A paid, low-risk first week. See how I work and get real deliverables before committing to more.',
   },
   {
     num: '02',
@@ -184,31 +188,31 @@ export const PROCESS = [
     num: '03',
     when: 'Week 2–4',
     title: 'Design',
-    body: 'High-fidelity UI, design system and prototypes. Daily progress in Slack, reviews twice a week.',
+    body: 'High-fidelity UI, a design system and prototypes. Daily progress in Slack, reviews twice a week.',
   },
   {
     num: '04',
     when: 'Week 3–8',
     title: 'Build',
-    body: 'Engineering starts in parallel with design. Preview links on every change so you can click, not imagine.',
+    body: 'Engineering starts alongside design. Every change gets a preview link, so you can click instead of imagine.',
   },
   {
     num: '05',
     when: 'Launch',
     title: 'Ship & scale',
-    body: 'QA, performance and SEO passes, then launch. Stay on retainer to keep iterating, or take the keys. You own everything.',
+    body: 'QA, performance and SEO passes, then launch. Keep me on retainer to keep iterating, or take the keys. You own everything.',
   },
 ];
 
 export const COMPARE = {
-  cols: ['Slyke', 'In-house hire', 'Freelancers'],
+  cols: ['Working with me', 'Agency', 'Designer + developer'],
   rows: [
-    ['Time to start', 'Within days', 'Months to hire & onboard', 'Weeks to find a good one'],
-    ['Talent', 'Senior specialists only', "One person's skill set", 'Varies a lot'],
-    ['Range', 'Design, dev & motion on demand', 'Every new skill is a new hire', 'One skill each'],
-    ['Speed', 'Whole team works in parallel', 'One task at a time', 'Squeezed around other clients'],
-    ['Communication', 'Direct line to the lead, in Slack', 'You manage them', 'You manage each one'],
-    ['Risk', 'Trial week, no lock-in', 'A hard hire to undo', 'Quality is a gamble'],
+    ['Time to start', 'Within days', 'Weeks of sales calls and onboarding', 'Two people to find and align'],
+    ['Who does the work', 'Me, start to finish', 'Often handed to juniors', 'Two people, two sets of taste'],
+    ['Design to code', 'Same person, nothing lost', 'Hand-off between teams', 'Hand-off between people'],
+    ['Communication', 'Direct line, in Slack', 'Through an account manager', 'You manage both'],
+    ['Cost', 'No agency overhead', 'Overhead baked into the rate', 'Two rates to pay'],
+    ['Risk', 'Trial week, no lock-in', 'Long contracts', 'Quality is a gamble'],
   ],
 };
 
@@ -217,14 +221,14 @@ export const PLANS = [
     name: 'Trial sprint',
     price: 'One week',
     note: 'Fixed fee · credited to your project',
-    points: ['Meet the team & process', 'Real deliverables in 5 days', 'No long-term commitment', 'Clear plan for what comes next'],
+    points: ['See how I work', 'Real deliverables in 5 days', 'No long-term commitment', 'Clear plan for what comes next'],
     cta: 'Start with a trial',
   },
   {
     name: 'Project',
     price: 'Fixed scope',
     note: 'Quoted after the intro call',
-    points: ['Discovery → design → build', 'Dedicated lead & PM', 'Preview links on every change', 'Full IP and code handover'],
+    points: ['Discovery → design → build', 'One point of contact: me', 'Preview links on every change', 'Full IP and code handover'],
     cta: 'Scope a project',
     featured: true,
   },
@@ -232,7 +236,7 @@ export const PLANS = [
     name: 'Partner',
     price: 'Monthly',
     note: 'Flat retainer · pause anytime',
-    points: ['Embedded senior design + dev', 'Shared Slack channel', 'Continuous shipping', 'Priority turnaround'],
+    points: ['Ongoing design + engineering', 'Shared Slack channel', 'Continuous shipping', 'Priority turnaround'],
     cta: 'Talk retainers',
   },
 ];
@@ -240,28 +244,28 @@ export const PLANS = [
 /** Written as direct answers; these power the on-page FAQ and FAQPage schema (AEO). */
 export const FAQ = [
   {
-    q: 'What does Slyke do?',
-    a: 'Slyke is a design and engineering partner for scale-ups and enterprise products. We design and build product UI/UX, landing pages, marketing websites and brand identities, and we engineer them into production with Next.js, Astro, React Native and TypeScript.',
+    q: 'What do you do?',
+    a: "I'm a full-stack software engineer with a strong design practice. I design and build web apps, product interfaces, landing pages and marketing sites, and take them to production with Next.js, Astro, React Native, TypeScript and PostgreSQL.",
   },
   {
     q: 'Who will I work with?',
-    a: 'Senior designers and engineers only. You get a direct line to the lead designer and a hands-on project lead. The people on the first call are the people doing the work.',
+    a: 'Me. I run the project end to end, from the first call to the last deploy. No account managers and no hand-offs to juniors.',
   },
   {
     q: 'How do we work together?',
-    a: 'We start with a 30-minute intro call, then a one-week trial sprint. After that we run in weekly cycles with daily updates in a shared Slack channel, twice-weekly reviews and preview links for every change.',
+    a: 'We start with a 30-minute intro call, then a one-week trial sprint. After that I work in weekly cycles with daily updates in a shared Slack channel, twice-weekly reviews and a preview link for every change.',
   },
   {
-    q: 'Do you offer full-stack engineering?',
-    a: 'Yes. We take products from Figma to production (front-end, back-end, databases, auth and integrations) using Next.js, Node.js, Supabase, PostgreSQL and React Native.',
+    q: 'Do you handle the back-end too?',
+    a: 'Yes. Front-end, back-end, databases, auth and integrations, using Next.js, Node.js, Supabase, PostgreSQL and React Native.',
   },
   {
     q: 'Can you work with our in-house team?',
-    a: 'Yes. Most of our work is embedded alongside existing product and engineering teams. We adopt your tools, rituals and codebase conventions rather than imposing our own.',
+    a: 'Yes. I often work alongside existing product and engineering teams, and I adopt your tools, rituals and codebase conventions rather than imposing my own.',
   },
   {
     q: 'What if our priorities change mid-project?',
-    a: 'That is normal for growing products. We plan in weekly cycles, so scope can be re-prioritised at any review without restarting the project.',
+    a: 'That is normal for growing products. I plan in weekly cycles, so scope can be re-prioritised at any review without restarting the project.',
   },
   {
     q: 'How long does a project take?',
@@ -274,8 +278,8 @@ export const FAQ = [
 ];
 
 export const PRINCIPLES = [
-  { k: 'Craft', v: 'Every pixel and every line of code is reviewed by a senior before it ships.' },
+  { k: 'Craft', v: 'I review every screen and every line of code before it ships.' },
   { k: 'Clarity', v: 'Plain-English updates, visible progress, no surprises on scope or cost.' },
-  { k: 'Speed', v: 'Design and engineering run in parallel so launches happen in weeks.' },
-  { k: 'Ownership', v: 'You own the work: we hand over every file when we are done.' },
+  { k: 'Speed', v: 'Design and engineering happen together, so launches take weeks, not quarters.' },
+  { k: 'Ownership', v: 'You own the work. I hand over every file, repo and account when we are done.' },
 ];

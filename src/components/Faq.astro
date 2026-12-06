@@ -12,7 +12,7 @@ const { items = FAQ, title = 'Questions, answered' } = Astro.props;
       <h2 class="h2" id="faq-title">{title}<span class="dot"></span></h2>
       <p class="muted">Anything else? Email <a href={`mailto:${SITE.email}`} class="accent">{SITE.email}</a>. {SITE.replyTime}.</p>
     </div>
-    <div class="faq-list">
+    <div class="faq-list box">
       {items.map((f, i) => (
         <details class="qa" data-rise name="faq" open={i === 0}>
           <summary>
@@ -31,19 +31,22 @@ const { items = FAQ, title = 'Questions, answered' } = Astro.props;
   .faq { display: grid; gap: 48px; }
   @media (min-width: 960px) { .faq { grid-template-columns: 1fr 1.5fr; gap: 80px; } .faq-head { position: sticky; top: 110px; align-self: start; } }
   .faq-head { display: grid; gap: 18px; }
-  .faq-list { border-top: 1px solid var(--line); }
-  .qa { border-bottom: 1px solid var(--line); }
-  summary { list-style: none; display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 16px; padding: 26px 0; cursor: pointer; }
+  .faq-list { padding: 6px; }
+  .qa { border-radius: 14px; transition: background-color 0.4s; }
+  .qa + .qa { box-shadow: 0 -1px 0 var(--hair); }
+  .qa[open] { background: rgb(127 127 140 / 0.07); box-shadow: inset 0 0 0 1px var(--hair); }
+  .qa[open] + .qa { box-shadow: none; }
+  summary { list-style: none; display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 16px; padding: 22px 20px; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   summary h3 { font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; letter-spacing: -0.03em; transition: color 0.3s; }
-  summary:hover h3 { color: var(--accent); }
+  summary:hover h3 { color: var(--accent-ink); }
   .pm { position: relative; width: 14px; height: 14px; justify-self: end; }
   .pm::before, .pm::after { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transition: transform 0.45s var(--spring); }
   .pm::after { transform: rotate(90deg); }
   .qa[open] .pm::after { transform: rotate(0deg); }
   .qa[open] .pm::before { background: var(--accent); }
-  .ans { padding: 0 40px 28px 56px; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 62ch; }
+  .ans { padding: 0 40px 24px 76px; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 66ch; }
   .qa[open] .ans { animation: open 0.6s var(--expo); }
   @keyframes open { from { opacity: 0; transform: translateY(-8px); } }
-  @media (max-width: 600px) { .ans { padding-left: 0; padding-right: 0; } }
+  @media (max-width: 600px) { summary { grid-template-columns: 28px 1fr 20px; gap: 10px; padding: 18px 14px; } .ans { padding: 0 14px 20px; } }
 </style>

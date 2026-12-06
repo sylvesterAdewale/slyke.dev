@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
 
 > ${SITE.description}
 
-${SITE.name} is a ${SITE.tagline.toLowerCase()} It works as an embedded extension of in-house product and engineering teams, with senior designers and engineers only.
+${SITE.name} (${SITE.person}) is a ${SITE.tagline.toLowerCase()} Every project is designed and built end to end by the same person, from the first Figma frame to the production deploy, working directly with founders and in-house product teams.
 
 - Website: ${u('/')}
 - Contact: ${SITE.email}
