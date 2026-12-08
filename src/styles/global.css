@@ -20,12 +20,13 @@
   --muted: #a3a3a3;
   --muted-2: #737373;
   --faint: #525252;
-  /* colour: Slyke blue, plus a rare yellow spark (availability dot only) */
+  /* colour: Slyke blue, plus amber as a quiet third accent (small details only, never the pixel fields) */
   --accent: #0a5cfe; /* keep in sync with src/scripts/pixels.ts */
   --accent-hi: #2a6dff;
   --accent-soft: #5b8dff;
   --accent-ink: #6f9bff;      /* blue text on dark surfaces */
-  --spark: #facc15;
+  --amber: #c26b00;
+  --amber-soft: rgb(194 107 0 / 0.16);
   /* depth (21st card shadows) */
   --shadow-rest: 0 12px 24px 0 #ffffff08 inset, 0 .5px .5px 0 #ffffff0f inset, 0 .25px .25px 0 #ffffff1f inset, 0 48px 72px -12px #0000003d, 0 32px 44px -12px #00000052;
   --shadow-hover: 0 12px 24px 0 #ffffff0d inset, 0 .5px .5px 0 #ffffff0f inset, 0 .25px .25px 0 #ffffff1f inset, 0 48px 72px -12px #00000052, 0 32px 44px -12px #0000007a;
@@ -69,7 +70,8 @@
   --muted-2: #71717a;
   --faint: #a1a1aa;
   --accent-ink: #0a4fdc;
-  --spark: #eab308;
+  --amber: #c26b00;
+  --amber-soft: rgb(194 107 0 / 0.12);
   --shadow-rest: 0 0 0 0.5px rgb(0 0 0 / 0.02), 0 1px 2px rgb(0 0 0 / 0.04), 0 48px 72px -12px #0000000a, 0 32px 44px -12px #0000000d;
   --shadow-hover: 0 0 0 0.5px rgb(0 0 0 / 0.03), 0 2px 4px rgb(0 0 0 / 0.05), 0 56px 72px -8px #00000014, 0 32px 48px -14px #00000014;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 8px -2px #0000000f;
@@ -145,6 +147,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent); box-shadow: 0 0 10px 1px rgb(10 92 254 / 0.7); animation: blink 1.12s step-end infinite; }
 .dot { display: inline-block; width: 0.15em; height: 0.15em; margin-left: 0.06em; border-radius: 0.03em; background: var(--accent); animation: blink 1.12s step-end infinite; }
 .accent { color: var(--accent-ink); }
+.amber { color: var(--amber); }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ───────────────────────── Buttons (inset-lit, 21st-style) ───────────────────────── */

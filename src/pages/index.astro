@@ -50,7 +50,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path
     <div class="stats">
       {STATS.map((s, i) => (
         <div class="stat" data-rise style={`--d:${i * 90}ms`}>
-          <p class="stat-v"><span data-count={s.value}>{s.value}</span><span class="accent">{s.suffix}</span></p>
+          <p class="stat-v"><span data-count={s.value}>{s.value}</span><span class:list={[i === 1 ? 'amber' : 'accent']}>{s.suffix}</span></p>
           <p class="mono">{s.label}</p>
         </div>
       ))}
@@ -64,7 +64,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path
   <!-- ───────── Ticker ───────── -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      {[0, 1].map(() => <span>{TICKER.map((w) => <><b>{w}</b><i>✦</i></>)}</span>)}
+      {[0, 1].map(() => <span>{TICKER.map((w, i) => <><b>{w}</b><i class:list={{ am: i % 4 === 2 }}>✦</i></>)}</span>)}
     </div>
   </div>
 
@@ -304,6 +304,7 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path
   .ticker b { font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.03em; color: var(--muted-2); transition: color 0.3s; }
   .ticker b:nth-child(4n + 1) { color: var(--ink); }
   .ticker i { font-style: normal; color: var(--accent); font-size: 13px; }
+  .ticker i.am { color: var(--amber); }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -320,13 +321,13 @@ const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path
   .vs { font-size: 10.5px; }
   .vs s { color: var(--faint); }
   .vs b { color: var(--accent-ink); font-weight: 500; }
-  .diff-art { margin: 0 0 8px; padding: 22px 18px 14px; }
+  .diff-art { margin: 0 0 8px; padding: 0; }
 
   /* services */
   .svc-grid { grid-template-columns: 1fr; }
   @media (min-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
   .svc { display: grid; grid-template-rows: auto 1fr; }
-  .svc-art { padding: 30px 26px 14px; }
+  .svc-art { padding: 0; }
   .svc-body { padding: 18px 26px 28px; display: grid; gap: 12px; align-content: start; }
   .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 8px; }
   .svc-cta { overflow: hidden; min-height: 300px; padding: 28px; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; color: var(--ink); }

@@ -1,241 +1,395 @@
 ---
 /**
- * Animated vector illustrations. Lines draw on when scrolled into view ([data-draw]),
- * then loop subtle motion (SMIL motion paths + CSS keyframes). All pure SVG, ~0 JS.
+ * Animated product-UI scenes for the services / "why" cards.
+ * Each scene is a 44em × 27.5em stage that scales with its card (1em = card width / 44),
+ * built from small UI cards in the site's own style, with a faint pixel field behind it.
+ * Loops run only once the card has scrolled into view; reduced motion stops them.
  */
 interface Props { name: 'product' | 'engineering' | 'landing' | 'websites' | 'branding' | 'senior' | 'oneteam' | 'speed'; class?: string }
 const { name, class: cls = '' } = Astro.props;
-const L = 'var(--art-line)';
-const A = 'var(--accent)';
-const M = 'var(--soft)'; // secondary marks stay neutral (blue is the only colour)
-const P = 'var(--art-panel)';
+
+const PIXELS = { engineering: 'rise', product: 'wave', landing: 'bars', websites: 'stack', branding: 'rise', senior: 'wave', oneteam: 'stack', speed: 'bars' } as const;
+const CHK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.3l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PTR = '<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v15.5l4.2-4 2.9 6.4 2.6-1.1-2.8-6.3h5.8z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+const LOCK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.8 5.5h6.4v4.7H2.8z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+const days = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+const open = new Set([8, 9, 10, 11, 15, 16, 17, 18]);
 ---
 
-<svg class={`art art-${name} ${cls}`} viewBox="0 0 320 200" fill="none" aria-hidden="true" data-draw>
-  {name === 'product' && (
-    <>
-      <rect x="20" y="16" width="280" height="168" rx="10" stroke={L} fill={P} />
-      <line x1="20" y1="38" x2="300" y2="38" stroke={L} />
-      <circle cx="32" cy="27" r="3" fill="var(--g4)" /><circle cx="42" cy="27" r="3" fill="var(--g4)" /><circle cx="52" cy="27" r="3" fill="var(--g4)" />
-      <line x1="84" y1="38" x2="84" y2="184" stroke={L} />
-      {[54, 70, 86, 102, 118].map((y, i) => <rect class="pop" style={`--k:${i}`} x="32" y={y} width={i === 1 ? 40 : 34} height="6" rx="3" fill={i === 1 ? A : 'var(--g3)'} />)}
-      <rect class="card-in" style="--k:0" x="98" y="52" width="88" height="54" rx="6" stroke={L} />
-      <rect class="card-in" style="--k:1" x="198" y="52" width="88" height="54" rx="6" stroke={L} />
-      <polyline points="106,94 120,84 134,88 148,72 162,76 176,62" stroke={M} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <rect class="pop" style="--k:2" x="208" y="64" width="40" height="6" rx="3" fill="var(--g4)" />
-      <rect class="pop" style="--k:3" x="208" y="78" width="64" height="12" rx="3" fill="var(--g3)" />
-      {[0, 1, 2, 3, 4].map((i) => <rect class="bar" style={`--k:${i}`} x={110 + i * 34} y={170 - [36, 52, 28, 60, 44][i]} width="18" height={[36, 52, 28, 60, 44][i]} rx="3" fill={i === 3 ? A : 'var(--g2)'} />)}
-      <line x1="98" y1="170" x2="286" y2="170" stroke={L} />
-      <g class="pointer">
-        <path d="M0 0 L0 16 L4.5 12 L8 19 L10.5 18 L7 11 L13 11 Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1" />
-        <circle class="ripple" cx="1" cy="1" r="10" stroke={A} />
-      </g>
-    </>
-  )}
+<div class={`scene scene-${name} ${cls}`} aria-hidden="true">
+  <canvas class="px" data-pixels={PIXELS[name]}></canvas>
+  <div class="stage">
 
-  {name === 'engineering' && (
-    <>
-      <rect x="16" y="20" width="168" height="160" rx="10" stroke={L} fill={P} />
-      <line x1="16" y1="42" x2="184" y2="42" stroke={L} />
-      <rect x="26" y="27" width="36" height="8" rx="4" fill="var(--g3)" />
-      {[[30, 56, 64], [42, 70, 92], [42, 84, 52], [54, 98, 78], [54, 112, 40], [42, 126, 86], [30, 140, 30], [30, 154, 70]].map(([x, y, w], i) => (
-        <>
-          <text x="22" y={y + 5} class="ln">{i + 1}</text>
-          <rect class="type" style={`--k:${i}`} x={x} y={y} width={w} height="6" rx="3" fill={i === 3 ? A : i % 3 === 0 ? 'var(--g5)' : 'var(--g3)'} />
-        </>
-      ))}
-      <rect class="caret" x="128" y="96" width="2" height="10" fill={A} />
-      <path id="eng-a" d="M184 70 C 214 70, 214 52, 244 52" stroke={L} />
-      <path id="eng-b" d="M184 100 C 220 100, 220 100, 252 100" stroke={L} />
-      <path id="eng-c" d="M184 130 C 214 130, 214 150, 244 150" stroke={L} />
-      <path d="M268 64 L268 88 M268 112 L268 138" stroke={L} stroke-dasharray="3 4" />
-      <rect x="244" y="40" width="48" height="24" rx="6" stroke={L} /><text x="268" y="56" class="lbl">API</text>
-      <rect x="252" y="88" width="56" height="24" rx="6" stroke={M} fill={P} /><text x="280" y="104" class="lbl mnt">DB</text>
-      <rect x="244" y="138" width="48" height="24" rx="6" stroke={L} /><text x="268" y="154" class="lbl">EDGE</text>
-      {['eng-a', 'eng-b', 'eng-c'].map((id, i) => (
-        <circle r="3" fill={i === 1 ? M : A}>
-          <animateMotion dur={`${2.2 + i * 0.4}s`} begin={`${i * 0.5}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1">
-            <mpath href={`#${id}`} />
-          </animateMotion>
-        </circle>
-      ))}
-    </>
-  )}
+    {name === 'engineering' && (
+      <div class="ui win" style="left:4em;top:2.2em;width:36em;height:23.4em">
+        <div class="bar"><i></i><i></i><i></i><span class="url"><Fragment set:html={LOCK} />slyke.dev/deploys</span></div>
+        <div class="split">
+          <div class="side">
+            <span>Overview</span><span class="on">Deploys</span><span>Logs</span><span>Settings</span>
+          </div>
+          <div class="main">
+            <div class="head"><div><div class="t">Production deploy</div><div class="s code">main · a3f9c2e</div></div><span class="av">S</span></div>
+            <div class="prog"><i></i></div>
+            {[['Typecheck', 'Passed'], ['Tests · 128', 'Passed'], ['Edge deploy', 'Live']].map(([k, v], i) => (
+              <div class="row" style={`--k:${i}`}><span class="ring"><span class="chk tick"><Fragment set:html={CHK} /></span></span><span class="lbl">{k}</span><span class="pill tick">{v}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
 
-  {name === 'landing' && (
-    <>
-      <rect x="40" y="12" width="240" height="112" rx="10" stroke={L} fill={P} />
-      <line x1="40" y1="30" x2="280" y2="30" stroke={L} />
-      <rect x="140" y="18" width="80" height="6" rx="3" fill="var(--g2)" />
-      <rect class="pop" style="--k:0" x="96" y="46" width="128" height="10" rx="5" fill="var(--g5)" />
-      <rect class="pop" style="--k:1" x="112" y="62" width="96" height="10" rx="5" fill="var(--g5)" />
-      <rect class="pop" style="--k:2" x="120" y="80" width="80" height="5" rx="2.5" fill="var(--g3)" />
-      <rect class="cta-pulse" x="134" y="94" width="52" height="16" rx="8" fill={A} />
-      <path d="M70 140 L250 140 L226 160 L94 160 Z" stroke={L} />
-      <path d="M94 164 L226 164 L204 180 L116 180 Z" stroke={L} />
-      <path d="M116 184 L204 184 L188 196 L132 196 Z" stroke={A} />
-      <path id="fun-1" d="M110 124 L130 150 L150 172 L158 192" stroke="none" />
-      <path id="fun-2" d="M210 124 L190 150 L170 172 L162 192" stroke="none" />
-      <path id="fun-3" d="M160 124 L160 192" stroke="none" />
-      {['fun-1', 'fun-2', 'fun-3', 'fun-1', 'fun-2'].map((id, i) => (
-        <circle r="2.5" fill={i % 2 ? M : A}>
-          <animateMotion dur="2.4s" begin={`${i * 0.45}s`} repeatCount="indefinite"><mpath href={`#${id}`} /></animateMotion>
-          <animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin={`${i * 0.45}s`} repeatCount="indefinite" />
-        </circle>
-      ))}
-      <text x="262" y="174" class="lbl mnt" text-anchor="start">+38%</text>
-    </>
-  )}
+    {name === 'product' && (
+      <>
+        <div class="ui tip">Onboarding flow: <b>Variant B</b> picked</div>
+        {[['A', 'Dense'], ['B', 'Guided'], ['C', 'Minimal']].map(([k, s], i) => (
+          <div class:list={['ui', 'opt', `opt-${k.toLowerCase()}`]} style={`left:${2.4 + i * 13.3}em`}>
+            <div class="thumb">
+              <i class="tb1"></i><i class="tb2"></i><i class="tb3"></i><i class="tb4"></i>
+            </div>
+            <div class="t">Variant {k}</div>
+            <div class="s">{s}</div>
+            {k === 'B' && <span class="badge"><Fragment set:html={CHK} /></span>}
+          </div>
+        ))}
+        <span class="ptr ptr-product"><Fragment set:html={PTR} /></span>
+      </>
+    )}
 
-  {name === 'websites' && (
-    <>
-      <rect class="node" style="--k:0" x="130" y="14" width="60" height="26" rx="6" stroke={A} /><text x="160" y="31" class="lbl acc">HOME</text>
-      <path d="M160 40 L160 58 M70 58 L250 58 M70 58 L70 74 M160 58 L160 74 M250 58 L250 74" stroke={L} />
-      {[[40, 'WORK'], [130, 'ABOUT'], [220, 'BLOG']].map(([x, t], i) => (
-        <>
-          <rect class="node" style={`--k:${i + 1}`} x={x as number} y="74" width="60" height="24" rx="6" stroke={L} />
-          <text x={(x as number) + 30} y="90" class="lbl">{t}</text>
-        </>
-      ))}
-      <path d="M70 98 L70 112 M44 112 L96 112 M44 112 L44 124 M96 112 L96 124 M250 98 L250 112 M224 112 L276 112 M224 112 L224 124 M250 112 L250 124 M276 112 L276 124" stroke={L} />
-      {[30, 82, 210, 236, 262].map((x, i) => <rect class="node" style={`--k:${i + 4}`} x={x} y="124" width="28" height="34" rx="4" stroke={L} />)}
-      {[30, 82, 210, 236, 262].map((x, i) => <rect class="pop" style={`--k:${i + 6}`} x={x + 5} y="130" width="18" height="4" rx="2" fill="var(--g4)" />)}
-      <rect class="scan" x="20" y="168" width="280" height="2" rx="1" fill={A} />
-      <text x="160" y="190" class="lbl">CMS · 24 PAGES · <tspan class="mnt">PUBLISHED</tspan></text>
-    </>
-  )}
+    {name === 'landing' && (
+      <>
+        <div class="ui win" style="left:6em;top:3.4em;width:30em;height:21.6em">
+          <div class="bar"><i></i><i></i><i></i><span class="url">yourproduct.com</span></div>
+          <div class="lp">
+            <span class="eyebrow-pill">New · v2 is live</span>
+            <div class="lp-h">Ship it this week.</div>
+            <i class="ln" style="width:17em"></i><i class="ln" style="width:12em"></i>
+            <div class="lp-cta"><span class="btn-b">Get started</span><span class="btn-g">Demo</span></div>
+            <div class="logos"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="ui chip-m float" style="left:30.4em;top:1.8em">
+          <svg class="gauge" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /><circle class="g-on" cx="18" cy="18" r="15" /></svg>
+          <div><div class="s">Lighthouse</div><div class="t">100</div></div>
+        </div>
+        <div class="ui chip-m float f2" style="left:1.6em;top:17.6em">
+          <div><div class="s">Conversion</div><div class="t">+38%</div></div>
+          <div class="mini-bars">{[0, 1, 2, 3, 4].map((i) => <i style={`--k:${i}`}></i>)}</div>
+        </div>
+        <span class="ptr ptr-landing"><Fragment set:html={PTR} /></span>
+      </>
+    )}
 
-  {name === 'branding' && (
-    <>
-      <g class="spin-slow">
-        <circle cx="110" cy="96" r="70" stroke="var(--g1)" />
-      </g>
-      <line x1="20" y1="96" x2="200" y2="96" stroke="var(--g2)" />
-      <line x1="110" y1="16" x2="110" y2="176" stroke="var(--g2)" />
-      <line x1="40" y1="26" x2="180" y2="166" stroke="var(--g1)" />
-      <line x1="180" y1="26" x2="40" y2="166" stroke="var(--g1)" />
-      <circle cx="110" cy="66" r="30" stroke={L} />
-      <circle cx="110" cy="126" r="30" stroke={L} />
-      <path d="M136 52 C 128 38, 92 34, 84 56 C 76 78, 140 84, 136 116 C 132 144, 88 146, 80 128" stroke={A} stroke-width="9" stroke-linecap="round" />
-      <circle class="handle" cx="136" cy="52" r="3.5" fill="var(--bg)" stroke="var(--ink)" />
-      <circle class="handle" cx="80" cy="128" r="3.5" fill="var(--bg)" stroke="var(--ink)" />
-      {[[222, 'var(--accent)'], [252, 'var(--g5)'], [282, 'var(--ink)']].map(([x, c], i) => (
-        <rect class="swatch" style={`--k:${i}`} x={x as number} y="30" width="24" height="56" rx="5" fill={c as string} />
-      ))}
-      <text x="222" y="116" class="type-aa">Aa</text>
-      <rect class="pop" style="--k:3" x="222" y="132" width="84" height="5" rx="2.5" fill="var(--g4)" />
-      <rect class="pop" style="--k:4" x="222" y="144" width="60" height="5" rx="2.5" fill="var(--g2)" />
-      <rect class="pop" style="--k:5" x="222" y="156" width="72" height="5" rx="2.5" fill="var(--g2)" />
-    </>
-  )}
+    {name === 'websites' && (
+      <div class="ui win" style="left:3em;top:2.4em;width:38em;height:22.8em">
+        <div class="bar"><i></i><i></i><i></i><span class="url"><Fragment set:html={LOCK} />cms.yoursite.com</span></div>
+        <div class="split cms">
+          <div class="pages">
+            <div class="head"><span class="t">Pages</span><span class="count">24</span></div>
+            {['Home', 'Pricing', 'Blog', 'Careers'].map((p) => (
+              <div class:list={['row', { sel: p === 'Pricing' }]}>
+                <span class="lbl">{p}</span>
+                {p === 'Blog' ? <span class="swap"><span class="pill pill-n">Draft</span><span class="pill">Live</span></span> : <span class="pill">Live</span>}
+              </div>
+            ))}
+          </div>
+          <div class="editor">
+            <div class="s">Title</div>
+            <div class="field"><span class="typed">Pricing that scales</span><i class="caret"></i></div>
+            <div class="s">Hero image</div>
+            <div class="img"><i class="sun"></i><i class="hill"></i></div>
+            <div class="ed-foot"><span class="s">Saved</span><span class="btn-b press">Publish</span></div>
+          </div>
+        </div>
+      </div>
+    )}
 
-  {name === 'senior' && (
-    <>
-      {[40, 100, 160].map((x, i) => (
-        <>
-          <circle cx={x} cy="60" r="14" stroke="var(--g4)" stroke-dasharray="2 3" />
-          {i < 2 && <path d={`M${x + 18} 60 L${x + 42} 60`} stroke="var(--g4)" stroke-dasharray="3 3" />}
-        </>
-      ))}
-      <path d="M30 40 L170 80" stroke="var(--g4)" />
-      <text x="100" y="98" class="lbl dim">HAND-OFF CHAIN</text>
-      <circle cx="240" cy="96" r="44" stroke="var(--g1)" />
-      <g class="orbit"><circle cx="240" cy="96" r="58" stroke={A} stroke-dasharray="4 10" /></g>
-      <circle cx="240" cy="96" r="28" stroke={A} stroke-width="1.5" />
-      <circle cx="240" cy="88" r="8" fill="var(--ink)" />
-      <path d="M226 110 C 228 100, 252 100, 254 110" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-      <path d="M40 150 L200 150" stroke={L} />
-      <path d="M40 150 L200 150" stroke={A} stroke-width="2" class="sweep" />
-      <text x="40" y="172" class="lbl dim" text-anchor="start">KICK-OFF</text>
-      <text x="200" y="172" class="lbl" text-anchor="end">LAUNCH</text>
-      <text x="240" y="176" class="lbl acc">SAME PERSON</text>
-    </>
-  )}
+    {name === 'branding' && (
+      <>
+        <div class="ui file f-logo" style="--r:-12deg;--k:0"><span class="petals"><i></i><i></i><i></i><i></i></span><span class="t">Logo pack</span></div>
+        <div class="ui file f-guide" style="--r:-2deg;--k:1"><div class="fh"><span class="pdf">PDF</span><span class="t">Guidelines</span></div><i class="ln d" style="width:11em"></i><i class="ln" style="width:9em"></i><i class="ln" style="width:10em"></i></div>
+        <div class="ui file f-fig" style="--r:9deg;--k:2"><div class="fh"><span class="figi"><i></i><i></i><i></i></span><span class="t">Figma library</span></div><i class="ln b" style="width:12em"></i><i class="ln b" style="width:8em"></i></div>
+        <div class="folder">
+          <span class="t">3 files</span>
+          <span class="own">Full ownership</span>
+        </div>
+      </>
+    )}
 
-  {name === 'oneteam' && (
-    <>
-      <g class="venn-l"><circle cx="128" cy="96" r="56" stroke={L} /></g>
-      <g class="venn-r"><circle cx="192" cy="96" r="56" stroke={L} /></g>
-      <path class="lens" d="M160 50 A 56 56 0 0 1 160 142 A 56 56 0 0 1 160 50 Z" fill="var(--accent)" fill-opacity=".14" stroke={A} />
-      <text x="104" y="100" class="lbl">DESIGN</text>
-      <text x="216" y="100" class="lbl">CODE</text>
-      <text x="160" y="100" class="lbl acc">SLYKE</text>
-      <path d="M60 176 L260 176" stroke={L} />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect class="tick" style={`--k:${i}`} x={64 + i * 25} y="168" width="14" height="4" rx="2" fill={i % 2 ? M : A} />)}
-    </>
-  )}
+    {name === 'senior' && (
+      <div class="ui panel" style="left:5em;top:1.9em;width:34em;height:23.7em">
+        <div class="head"><div><div class="t">Your project</div><div class="s">One person, every step</div></div><span class="avs"><span class="av">S</span><span class="ghost"></span><span class="ghost"></span></span></div>
+        <div class="prog"><i></i></div>
+        {['Discovery', 'Design', 'Build', 'Launch'].map((k, i) => (
+          <div class="row" style={`--k:${i}`}><span class="ring"><span class="chk tick"><Fragment set:html={CHK} /></span></span><span class="lbl">{k}</span><span class="who"><span class="av sm">S</span>Slyke</span></div>
+        ))}
+      </div>
+    )}
 
-  {name === 'speed' && (
-    <>
-      <path d="M60 140 A 80 80 0 0 1 220 140" stroke={L} stroke-width="1.5" />
-      <path d="M60 140 A 80 80 0 0 1 220 140" stroke={A} stroke-width="3" stroke-linecap="round" class="gauge" />
-      {Array.from({ length: 11 }, (_, i) => {
-        const a = Math.PI + (i / 10) * Math.PI;
-        const r1 = 70, r2 = i % 5 === 0 ? 58 : 64;
-        return <line x1={140 + Math.cos(a) * r1} y1={140 + Math.sin(a) * r1} x2={140 + Math.cos(a) * r2} y2={140 + Math.sin(a) * r2} stroke="var(--g5)" />;
-      })}
-      <g class="needle"><line x1="140" y1="140" x2="140" y2="78" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" /></g>
-      <circle cx="140" cy="140" r="6" fill="var(--ink)" />
-      <text x="60" y="160" class="lbl dim">MONTHS</text>
-      <text x="220" y="160" class="lbl mnt">DAYS</text>
-      {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-        <>
-          <rect class="day" style={`--k:${i}`} x={246 + (i % 2) * 30} y={22 + Math.floor(i / 2) * 26} width="24" height="20" rx="4" stroke={L} />
-          <text x={258 + (i % 2) * 30} y={36 + Math.floor(i / 2) * 26} class="lbl">{d}</text>
-        </>
-      ))}
-    </>
-  )}
-</svg>
+    {name === 'oneteam' && (
+      <>
+        <div class="ui panel dc" style="left:2em;top:3em;width:17.6em;height:21.6em">
+          <div class="dc-h"><span class="figi"><i></i><i></i><i></i></span><span class="t">Button / Primary</span></div>
+          <div class="prop p1"><span class="s">Fill</span><span class="v"><i class="sw"></i>#0A5CFE</span></div>
+          <div class="prop p2"><span class="s">Radius</span><span class="v">10</span></div>
+          <div class="prop p3"><span class="s">Label</span><span class="v">Start</span></div>
+          <span class="btn-b demo">Start</span>
+        </div>
+        <div class="link">
+          <span class="link-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="link-l">In sync</span>
+        </div>
+        <div class="ui panel dc codecard" style="left:24.4em;top:3em;width:17.6em;height:21.6em">
+          <div class="dc-h"><span class="tag">TSX</span><span class="t">Button.tsx</span></div>
+          <div class="cl"><b>&lt;Button</b></div>
+          <div class="cl c1">&nbsp;&nbsp;tone=<em class="str">"blue"</em></div>
+          <div class="cl c2">&nbsp;&nbsp;radius=<em>{'{10}'}</em></div>
+          <div class="cl c3"><b>&gt;</b>Start<b>&lt;/Button&gt;</b></div>
+        </div>
+      </>
+    )}
+
+    {name === 'speed' && (
+      <div class="ui panel cal" style="left:2.2em;top:2em;width:39.6em;height:23.6em">
+        <div class="head"><div class="ch"><span class="app"><i></i></span><div><div class="s">Slyke</div><div class="t">Intro call</div></div></div><span class="seg"><span>15m</span><span class="on">30m</span><span>45m</span></span></div>
+        <div class="cal-body">
+          <div class="month">
+            <div class="t">December <span class="muted-t">2026</span></div>
+            <div class="grid">
+              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => <span class="wd">{d}</span>)}
+              {days.map((d) => <span class:list={['d', { open: open.has(d), pick: d === 9 }]}>{d}</span>)}
+            </div>
+          </div>
+          <div class="slots">
+            <div class="t">Wed <span class="muted-t">9th</span></div>
+            {['9:00am', '10:30am', '2:00pm', '4:30pm'].map((t, i) => <span class:list={['slot', { pick: i === 1 }]}><i></i>{t}</span>)}
+          </div>
+        </div>
+        <span class="ptr ptr-speed"><Fragment set:html={PTR} /></span>
+      </div>
+    )}
+
+  </div>
+</div>
 
 <style>
-  .art { width: 100%; height: auto; overflow: visible; }
-  .art :global(text) { font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; fill: var(--muted-2); }
-  .art .lbl { text-anchor: middle; }
-  .art .acc { fill: var(--accent-ink); }
-  .art .mnt { fill: var(--soft); }
-  /* 21st-style light: coloured marks glow softly (filter defined once in Base.astro) */
-  .art :global([fill='var(--accent)']), .art :global([stroke='var(--accent)']) { filter: url(#art-glow); }
-  .art .dim { fill: var(--faint); }
-  .art .ln { fill: var(--g4); font-size: 6px; }
-  .art .type-aa { font-family: var(--sans); font-size: 30px; fill: var(--ink); letter-spacing: -0.04em; }
+  /* ── stage ── */
+  .scene {
+    --ui-bg: #161616; --ui-row: #1e1e1e; --ui-deep: #0e0e0e;
+    --ui-shadow: 0 0.5px 0 rgb(255 255 255 / 0.06) inset, 0 1.4em 3em -1em rgb(0 0 0 / 0.65), 0 0.4em 0.9em -0.3em rgb(0 0 0 / 0.5);
+    position: relative; aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; border-radius: inherit;
+  }
+  :global([data-theme='light']) .scene { --ui-bg: #ffffff; --ui-row: #f4f4f5; --ui-deep: #18181b; --ui-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.03), 0 1.2em 2.6em -1em rgb(0 0 0 / 0.16), 0 0.3em 0.7em -0.2em rgb(0 0 0 / 0.08); }
+  .px { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; -webkit-mask-image: linear-gradient(180deg, transparent 20%, #000 85%); mask-image: linear-gradient(180deg, transparent 20%, #000 85%); }
+  :global([data-theme='light']) .px { opacity: 0.12; }
+  .stage { position: absolute; inset: 0; font-size: calc(100cqw / 44); font-family: var(--sans); color: var(--ink); line-height: 1.2; }
+  .stage * { box-sizing: border-box; }
 
-  /* staggered pop-ins after the drawing starts */
-  .pop, .card-in, .bar, .type, .swatch, .node, .tick, .day { transform-box: fill-box; transition: transform 0.9s var(--expo), opacity 0.9s var(--expo); transition-delay: calc(400ms + var(--k, 0) * 90ms); }
-  :global(.rise-armed) [data-draw]:not(:global(.is-in)) :is(.pop, .card-in, .swatch, .node, .tick, .day) { opacity: 0; transform: translateY(8px); }
-  :global(.rise-armed) [data-draw]:not(:global(.is-in)) .bar { transform: scaleY(0); }
-  :global(.rise-armed) [data-draw]:not(:global(.is-in)) .type { transform: scaleX(0); }
-  .bar { transform-origin: bottom; }
-  .type { transform-origin: left; }
+  /* ── shared UI atoms ── */
+  .ui { position: absolute; background: var(--ui-bg); border: 1px solid var(--hair); border-radius: 1.4em; box-shadow: var(--ui-shadow); }
+  .t { font-size: 1.18em; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+  .s { font-size: 0.92em; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .muted-t { color: var(--muted-2); font-weight: 500; }
+  .code { font-family: var(--mono); font-size: 0.82em; margin-top: 0.3em; }
+  .row { display: flex; align-items: center; gap: 0.8em; padding: 0.65em 0.8em; border-radius: 0.9em; background: var(--ui-row); border: 1px solid var(--hair); }
+  .lbl { font-size: 1em; font-weight: 500; color: var(--soft); }
+  .pill { margin-left: auto; font-size: 0.82em; font-weight: 600; padding: 0.35em 0.7em; border-radius: 0.6em; background: rgb(10 92 254 / 0.16); color: var(--accent-ink); }
+  .pill-n { background: var(--amber-soft); color: var(--amber); }
+  .ring { position: relative; flex-shrink: 0; width: 1.9em; height: 1.9em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-3); }
+  .chk { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: inset 0 1px #ffffff38, 0 0.3em 0.8em -0.2em rgb(10 92 254 / 0.7); }
+  .chk :global(svg), .badge :global(svg) { width: 62%; height: 62%; }
+  .av { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.9em; font-weight: 700; box-shadow: inset 0 1px #ffffff38; flex-shrink: 0; }
+  .av.sm { width: 1.7em; height: 1.7em; font-size: 0.75em; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+  .prog { height: 0.45em; border-radius: 1em; background: var(--line-2); overflow: hidden; }
+  .prog i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: left; animation: fill 7s var(--glide) infinite; }
+  .btn-b { display: inline-grid; place-items: center; padding: 0.55em 1em; border-radius: 0.7em; background: var(--accent); color: #fff; font-size: 0.92em; font-weight: 600; box-shadow: inset 0 1px #ffffff38, 0 0.4em 1em -0.4em rgb(10 92 254 / 0.8); }
+  .btn-g { display: inline-grid; place-items: center; padding: 0.55em 1em; border-radius: 0.7em; background: rgb(127 127 140 / 0.14); color: var(--ink); font-size: 0.92em; font-weight: 600; box-shadow: inset 0 0 0 1px var(--hair); }
+  .ln { display: block; height: 0.55em; border-radius: 1em; background: var(--line-2); }
+  .ptr { position: absolute; left: 0; top: 0; width: 1.6em; z-index: 5; filter: drop-shadow(0 0.2em 0.3em rgb(0 0 0 / 0.4)); }
+  .ptr :global(svg) { width: 100%; height: auto; display: block; }
+  .figi { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15em; width: 1.3em; }
+  .figi i { height: 0.55em; border-radius: 0.3em; background: var(--accent); }
+  .figi i:last-child { grid-column: 1 / 3; width: 50%; }
 
-  /* loops */
-  .pointer { animation: pointer 6s var(--glide) infinite; }
-  .ripple { transform-box: fill-box; transform-origin: center; animation: ripple 6s ease-out infinite; opacity: 0; }
-  @keyframes pointer { 0%, 100% { transform: translate(250px, 150px); } 30% { transform: translate(140px, 80px); } 45%, 55% { transform: translate(230px, 82px); } 80% { transform: translate(60px, 72px); } }
-  @keyframes ripple { 0%, 44% { opacity: 0; transform: scale(0.2); } 48% { opacity: 1; } 60% { opacity: 0; transform: scale(1.6); } }
-  .caret { animation: blink 1s step-end infinite; }
-  .cta-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--glide) infinite; }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-  .scan { animation: scan 3.6s var(--glide) infinite alternate; transform-box: fill-box; transform-origin: left; }
-  @keyframes scan { from { transform: scaleX(0.05); } to { transform: scaleX(1); } }
-  .spin-slow { transform-origin: 110px 96px; animation: spin 40s linear infinite; }
-  .spin-slow circle { stroke-dasharray: 2 6; }
-  .handle { animation: blink 2s step-end infinite; }
-  .orbit { transform-origin: 240px 96px; animation: spin 14s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .sweep { stroke-dasharray: 160; animation: sweep 4s var(--glide) infinite; }
-  @keyframes sweep { 0% { stroke-dashoffset: 160; } 60%, 100% { stroke-dashoffset: 0; } }
-  .venn-l { animation: vl 5s var(--glide) infinite alternate; }
-  .venn-r { animation: vr 5s var(--glide) infinite alternate; }
-  @keyframes vl { from { transform: translateX(-14px); } to { transform: none; } }
-  @keyframes vr { from { transform: translateX(14px); } to { transform: none; } }
-  .lens { transform-box: fill-box; transform-origin: center; animation: lens 5s var(--glide) infinite alternate; }
-  @keyframes lens { from { transform: scaleX(0.4); opacity: 0.3; } to { transform: none; opacity: 1; } }
-  .gauge { stroke-dasharray: 252; animation: gauge 4.5s var(--expo) infinite; }
-  @keyframes gauge { 0% { stroke-dashoffset: 252; } 50%, 100% { stroke-dashoffset: 30; } }
-  .needle { transform-origin: 140px 140px; animation: needle 4.5s var(--expo) infinite; }
-  @keyframes needle { 0% { transform: rotate(-90deg); } 50%, 100% { transform: rotate(76deg); } }
-  .day:nth-of-type(n) { animation: day 4.5s step-end infinite; animation-delay: calc(var(--k) * 0.25s); }
-  @keyframes day { 0%, 40% { stroke: var(--art-line); fill: transparent; } 50%, 100% { stroke: var(--accent); fill: rgb(10 92 254 / 0.18); } }
-  @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } }
+  /* window chrome */
+  .win { display: flex; flex-direction: column; overflow: hidden; }
+  .bar { position: relative; display: flex; align-items: center; gap: 0.45em; height: 2.6em; padding: 0 1em; border-bottom: 1px solid var(--hair); flex-shrink: 0; }
+  .bar > i { width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--line-3); }
+  .url { position: absolute; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.4em; padding: 0.3em 0.9em; border-radius: 0.6em; background: var(--ui-row); color: var(--muted); font-size: 0.82em; font-weight: 500; white-space: nowrap; }
+  .url :global(svg) { width: 0.95em; height: 0.95em; }
+  .split { flex: 1; display: grid; grid-template-columns: 9.4em 1fr; min-height: 0; }
+
+  /* ── engineering: deploy pipeline ── */
+  .side { display: grid; align-content: start; gap: 0.25em; padding: 1em 0.7em; border-right: 1px solid var(--hair); }
+  .side span { padding: 0.55em 0.7em; border-radius: 0.7em; font-size: 0.92em; font-weight: 500; color: var(--muted); }
+  .side .on { background: var(--ui-row); color: var(--ink); }
+  .main { display: grid; align-content: start; gap: 0.75em; padding: 1.2em 1.3em; }
+  .scene-engineering .prog { margin: 0.3em 0 0.4em; }
+  .tick { animation: tick 7s var(--expo) infinite; animation-delay: calc(0.9s + var(--k) * 0.8s); }
+
+  /* ── product: variant picker ── */
+  .tip { left: 50%; top: 1.9em; translate: -50% 0; padding: 0.6em 1.1em; border-radius: 0.9em; font-size: 0.95em; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .tip b { color: var(--ink); font-weight: 600; }
+  .opt { top: 7.4em; width: 12.4em; height: 17.4em; padding: 0.8em; display: grid; align-content: start; gap: 0.35em; border-radius: 1.3em; transition: none; }
+  .opt .t { margin-top: 0.6em; }
+  .thumb { position: relative; height: 9.6em; border-radius: 0.8em; overflow: hidden; background: var(--ui-deep); }
+  .thumb i { position: absolute; display: block; border-radius: 0.3em; }
+  .opt-a .tb1 { left: 0.8em; top: 1em; width: 4.8em; height: 0.9em; background: #fff; }
+  .opt-a .tb2 { left: 0.8em; top: 2.3em; width: 3.6em; height: 0.9em; background: #fff; }
+  .opt-a .tb3 { right: 0; top: 0; width: 4.6em; height: 100%; border-radius: 0; background: var(--accent); }
+  .opt-a .tb4 { right: 1.5em; top: 3.8em; width: 1.6em; height: 1.6em; background: #fff; }
+  .opt-b .thumb { background: #f2f2f2; }
+  .opt-b .tb1 { left: 0.8em; top: 1.6em; width: 7.6em; height: 1em; background: #121212; }
+  .opt-b .tb2 { left: 0.8em; top: 3em; width: 5.6em; height: 1em; background: #121212; }
+  .opt-b .tb3 { left: 0.8em; top: 4.7em; width: 6em; height: 0.45em; background: #c9c9c9; }
+  .opt-b .tb4 { right: 0.8em; bottom: 0.8em; width: 1.6em; height: 1.6em; background: var(--accent); border-radius: 0.4em; }
+  .opt-c .thumb { background: var(--accent); }
+  .opt-c .tb1 { left: 0.8em; top: 1em; width: 7em; height: 1em; background: #fff; }
+  .opt-c .tb2 { left: 0.8em; top: 2.4em; width: 5em; height: 1em; background: #fff; }
+  .opt-c .tb3 { left: 0.8em; bottom: 0.8em; width: 9em; height: 3.6em; background: rgb(255 255 255 / 0.28); }
+  .opt-c .tb4 { display: none; }
+  .opt-b { animation: pick 6s var(--expo) infinite; z-index: 2; }
+  .badge { position: absolute; top: -0.9em; right: -0.9em; width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 0 0 0.3em var(--ui-bg), 0 0.4em 1em -0.3em rgb(10 92 254 / 0.8); animation: badge 6s var(--expo) infinite; }
+  .ptr-product { animation: ptr-product 6s var(--glide) infinite; }
+
+  /* ── landing: page + metrics ── */
+  .lp { display: grid; justify-items: start; gap: 0.75em; padding: 1.6em 1.8em; }
+  .eyebrow-pill { font-size: 0.8em; font-weight: 600; padding: 0.35em 0.75em; border-radius: 1em; background: var(--amber-soft); color: var(--amber); }
+  .lp-h { font-size: 2.3em; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .lp-cta { display: flex; gap: 0.5em; margin-top: 0.4em; }
+  .lp-cta .btn-b { animation: press 5s var(--glide) infinite; }
+  .logos { display: flex; gap: 1.2em; margin-top: 0.8em; }
+  .logos i { width: 3.6em; height: 0.7em; border-radius: 1em; background: var(--line-2); }
+  .chip-m { display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1em; border-radius: 1.1em; }
+  .chip-m .t { font-size: 1.35em; }
+  .gauge { width: 2.8em; height: 2.8em; rotate: -90deg; }
+  .gauge circle { fill: none; stroke: var(--line-2); stroke-width: 3.5; }
+  .gauge .g-on { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 94.3; animation: gauge 5s var(--expo) infinite; }
+  .mini-bars { display: flex; align-items: flex-end; gap: 0.25em; height: 2.4em; }
+  .mini-bars i { width: 0.55em; border-radius: 0.2em; background: var(--accent); height: calc(30% + var(--k) * 17%); transform-origin: bottom; animation: grow 5s var(--expo) infinite; animation-delay: calc(var(--k) * 0.12s); }
+  .mini-bars i:not(:last-child) { background: var(--line-3); }
+  .float { animation: float 6s ease-in-out infinite; }
+  .float.f2 { animation-delay: -3s; }
+  .ptr-landing { animation: ptr-landing 5s var(--glide) infinite; }
+
+  /* ── websites: CMS ── */
+  .cms { grid-template-columns: 14.6em 1fr; }
+  .pages { display: grid; align-content: start; gap: 0.45em; padding: 1em 0.9em; border-right: 1px solid var(--hair); }
+  .pages .head { padding: 0 0.2em 0.3em; }
+  .count { font-size: 0.8em; font-weight: 600; padding: 0.25em 0.55em; border-radius: 0.5em; background: var(--ui-row); color: var(--muted); }
+  .pages .row { padding: 0.55em 0.7em; }
+  .pages .row.sel { box-shadow: inset 0 0 0 1px var(--accent); }
+  .swap { position: relative; margin-left: auto; display: grid; }
+  .swap .pill { grid-area: 1 / 1; margin: 0; text-align: center; }
+  .swap .pill:last-child { animation: swap-in 6s var(--expo) infinite; }
+  .swap .pill-n { animation: swap-out 6s var(--expo) infinite; }
+  .editor { display: grid; align-content: start; gap: 0.5em; padding: 1.1em 1.3em; }
+  .field { display: flex; align-items: center; height: 2.4em; padding: 0 0.8em; border-radius: 0.7em; background: var(--ui-row); box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 0.25em rgb(10 92 254 / 0.18); margin-bottom: 0.3em; }
+  .typed { display: inline-block; overflow: hidden; white-space: nowrap; font-size: 0.95em; font-weight: 500; animation: type 6s steps(19) infinite; }
+  .caret { width: 1px; height: 1.2em; background: var(--ink); margin-left: 0.1em; animation: blink 1s step-end infinite; }
+  .img { position: relative; height: 6.2em; border-radius: 0.7em; background: var(--ui-row); overflow: hidden; border: 1px solid var(--hair); }
+  .sun { position: absolute; right: 2em; top: 1.1em; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--accent); }
+  .hill { position: absolute; left: -1em; right: -1em; bottom: -3.4em; height: 6em; border-radius: 50% 50% 0 0; background: var(--line-3); }
+  .ed-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.9em; margin-top: 0.4em; }
+  .press { animation: press 6s var(--glide) infinite; animation-delay: 2.4s; }
+
+  /* ── branding: files + folder ── */
+  .file { top: 2.4em; width: 15em; height: 11.5em; padding: 1.2em; display: grid; align-content: start; gap: 0.7em; rotate: var(--r); animation: rise-file 7s var(--expo) infinite; animation-delay: calc(var(--k) * 0.35s); }
+  .f-logo { left: 5.4em; background: #0e0e0e; color: #fff; display: flex; align-items: flex-start; gap: 0.7em; }
+  .f-guide { left: 14.2em; top: 1.2em; background: #fff; color: #121212; z-index: 1; }
+  .f-guide .ln { background: #e4e4e7; } .f-guide .ln.d { background: #121212; }
+  .f-fig { left: 23em; top: 3em; background: #dfe8ff; color: #0a3fb8; z-index: 2; }
+  .f-fig .ln.b { background: #b5c9ff; }
+  .fh { display: flex; align-items: center; gap: 0.6em; }
+  .pdf { font-size: 0.72em; font-weight: 700; padding: 0.3em 0.5em; border-radius: 0.4em; background: var(--amber); color: #fff; }
+  .petals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15em; width: 1.5em; flex-shrink: 0; }
+  .petals i { height: 0.65em; background: var(--accent); border-radius: 0.65em 0.1em; }
+  .petals i:nth-child(2), .petals i:nth-child(3) { border-radius: 0.1em 0.65em; }
+  .folder {
+    position: absolute; left: 6.5em; top: 12.6em; width: 31em; height: 12.6em; z-index: 3; border-radius: 2em; padding: 1.4em 1.6em;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    background: linear-gradient(180deg, rgb(10 92 254 / 0.38), var(--accent) 78%);
+    -webkit-backdrop-filter: blur(0.6em); backdrop-filter: blur(0.6em);
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 1.6em 3.2em -1.2em rgb(10 92 254 / 0.7);
+  }
+  .folder::before { content: ''; position: absolute; left: 50%; top: -1px; width: 15em; height: 2.6em; translate: -50% 0; border-radius: 0 0 4em 4em; background: var(--card-2); opacity: 0.85; }
+  .folder .t { color: #fff; font-size: 1.3em; }
+  .own { padding: 0.75em 1.1em; border-radius: 0.9em; background: #fff; color: #121212; font-size: 1.05em; font-weight: 600; box-shadow: 0 0.4em 1em -0.4em rgb(0 0 0 / 0.4); }
+
+  /* ── senior: one person checklist ── */
+  .panel { padding: 1.5em 1.7em; display: grid; align-content: start; gap: 0.8em; }
+  .scene-senior .row { padding: 0.55em 0.9em; }
+  .scene-senior .prog { margin: 0.2em 0 0.3em; }
+  .avs { display: flex; align-items: center; }
+  .ghost { width: 2.2em; height: 2.2em; margin-left: -0.6em; border-radius: 50%; border: 1.5px dashed var(--line-3); background: var(--ui-bg); opacity: 0.6; }
+  .ghost:last-child { opacity: 0.35; }
+  .who { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.85em; font-weight: 600; color: var(--soft); padding: 0.2em 0.6em 0.2em 0.25em; border-radius: 1em; background: var(--ui-bg); border: 1px solid var(--hair); }
+
+  /* ── oneteam: design ↔ code ── */
+  .dc { gap: 0.7em; padding: 1.2em; }
+  .dc-h { display: flex; align-items: center; gap: 0.6em; padding-bottom: 0.7em; border-bottom: 1px solid var(--hair); }
+  .dc-h .t { font-size: 1em; }
+  .prop { display: flex; justify-content: space-between; align-items: center; padding: 0.55em 0.7em; border-radius: 0.7em; background: var(--ui-row); }
+  .v { display: inline-flex; align-items: center; gap: 0.45em; font-family: var(--mono); font-size: 0.82em; color: var(--ink); }
+  .sw { width: 1em; height: 1em; border-radius: 0.25em; background: var(--accent); }
+  .demo { justify-self: start; margin-top: 0.5em; }
+  .tag { font-family: var(--mono); font-size: 0.7em; font-weight: 600; padding: 0.25em 0.45em; border-radius: 0.4em; background: rgb(10 92 254 / 0.16); color: var(--accent-ink); }
+  .cl { font-family: var(--mono); font-size: 0.9em; color: var(--muted); padding: 0.35em 0.5em; border-radius: 0.5em; white-space: nowrap; }
+  .cl b { color: var(--ink); font-weight: 500; }
+  .cl em { font-style: normal; color: var(--accent-ink); }
+  .cl em.str { color: var(--amber); }
+  .p1, .c1 { animation: sync 6s var(--glide) infinite; }
+  .p2, .c2 { animation: sync 6s var(--glide) infinite; animation-delay: 2s; }
+  .p3, .c3 { animation: sync 6s var(--glide) infinite; animation-delay: 4s; }
+  .link { position: absolute; left: 22em; top: 13.8em; translate: -50% -50%; display: grid; justify-items: center; gap: 0.5em; z-index: 2; }
+  .link-dot { width: 3.2em; height: 3.2em; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: inset 0 1px #ffffff38, 0 0 0 0.35em var(--card-2); animation: ping 2s ease-out infinite; }
+  .link-dot svg { width: 48%; }
+  .link-l { font-size: 0.82em; font-weight: 600; color: var(--soft); white-space: nowrap; padding: 0.3em 0.65em; border-radius: 0.6em; background: var(--ui-bg); border: 1px solid var(--hair); }
+
+  /* ── speed: booking calendar ── */
+  .cal { padding: 1.5em 1.6em; gap: 1.1em; }
+  .ch { display: flex; align-items: center; gap: 0.8em; }
+  .app { width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 0.6em; background: var(--accent); box-shadow: inset 0 1px #ffffff38; }
+  .app i { width: 1em; height: 1em; border-radius: 0.2em; border: 0.18em solid #fff; }
+  .seg { display: flex; gap: 0.15em; padding: 0.2em; border-radius: 0.7em; background: var(--ui-row); border: 1px solid var(--hair); }
+  .seg span { padding: 0.35em 0.6em; border-radius: 0.5em; font-size: 0.82em; font-weight: 600; color: var(--muted); }
+  .seg .on { background: var(--ui-bg); color: var(--ink); box-shadow: 0 0.1em 0.3em rgb(0 0 0 / 0.3); }
+  .cal-body { display: grid; grid-template-columns: 1fr 12.4em; gap: 1.4em; padding-top: 1.2em; border-top: 1px solid var(--hair); }
+  .month { display: grid; gap: 0.7em; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45em 0.35em; }
+  .wd { text-align: center; font-size: 0.75em; font-weight: 600; color: var(--muted-2); }
+  .d { display: grid; place-items: center; height: 2.4em; border-radius: 0.5em; font-size: 0.85em; font-weight: 500; color: var(--muted-2); }
+  .d.open { background: var(--ui-row); color: var(--ink); font-weight: 700; border: 1px solid var(--hair); }
+  .d.pick { animation: pick-day 6s var(--expo) infinite; }
+  .slots { display: grid; align-content: start; gap: 0.5em; padding-left: 1.4em; border-left: 1px solid var(--hair); }
+  .slot { display: flex; align-items: center; justify-content: center; gap: 0.5em; height: 2.55em; border-radius: 0.7em; border: 1px solid var(--hair); background: var(--ui-row); font-size: 0.88em; font-weight: 700; }
+  .slot i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
+  .slot.pick { animation: pick-slot 6s var(--expo) infinite; }
+  .ptr-speed { animation: ptr-speed 6s var(--glide) infinite; }
+
+  /* ── keyframes ── */
+  @keyframes fill { 0% { transform: scaleX(0.04); } 55%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0.04); } }
+  @keyframes tick { 0%, 6% { opacity: 0; scale: 0.3; } 14%, 84% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 0.3; } }
+  @keyframes pick { 0%, 36% { box-shadow: var(--ui-shadow); scale: 1; } 42%, 90% { box-shadow: var(--ui-shadow), 0 0 0 0.18em var(--ink); scale: 1.04; } 100% { box-shadow: var(--ui-shadow); scale: 1; } }
+  @keyframes badge { 0%, 38% { opacity: 0; scale: 0.2; } 46%, 90% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.2; } }
+  @keyframes ptr-product { 0% { translate: 38em 26em; } 30%, 36% { translate: 21em 15em; } 38% { translate: 21em 15em; scale: 0.85; } 42% { scale: 1; } 70% { translate: 21em 15em; } 100% { translate: 38em 26em; } }
+  @keyframes press { 0%, 40% { scale: 1; } 44% { scale: 0.92; } 50%, 100% { scale: 1; } }
+  @keyframes ptr-landing { 0% { translate: 34em 26em; } 34%, 52% { translate: 11.6em 16.6em; } 100% { translate: 34em 26em; } }
+  @keyframes gauge { 0% { stroke-dashoffset: 94.3; } 50%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 94.3; } }
+  @keyframes grow { 0% { transform: scaleY(0.15); } 40%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0.15); } }
+  @keyframes float { 50% { translate: 0 -0.5em; } }
+  @keyframes swap-in { 0%, 38% { opacity: 0; scale: 0.6; } 46%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes swap-out { 0%, 38% { opacity: 1; } 44%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes type { 0% { max-width: 0; } 40%, 92% { max-width: 100%; } 100% { max-width: 0; } }
+  @keyframes rise-file { 0% { translate: 0 6em; opacity: 0; } 16%, 86% { translate: 0 0; opacity: 1; } 50% { translate: 0 -0.5em; } 100% { translate: 0 6em; opacity: 0; } }
+  @keyframes sync { 0%, 6% { background: var(--ui-row); } 12%, 28% { background: rgb(10 92 254 / 0.16); box-shadow: inset 0 0 0 1px rgb(10 92 254 / 0.45); } 36%, 100% { background: var(--ui-row); box-shadow: none; } }
+  .cl.c1, .cl.c2, .cl.c3 { background: transparent; }
+  @keyframes ping { 0% { box-shadow: inset 0 1px #ffffff38, 0 0 0 0.35em var(--card-2), 0 0 0 0.35em rgb(10 92 254 / 0.5); } 100% { box-shadow: inset 0 1px #ffffff38, 0 0 0 0.35em var(--card-2), 0 0 0 1.4em rgb(10 92 254 / 0); } }
+  @keyframes pick-day { 0%, 36% { background: var(--ui-row); color: var(--ink); } 40%, 92% { background: var(--ink); color: var(--bg); box-shadow: 0 0.3em 0.8em -0.2em rgb(0 0 0 / 0.5); } 100% { background: var(--ui-row); color: var(--ink); } }
+  @keyframes pick-slot { 0%, 58% { background: var(--ui-row); color: var(--ink); } 62%, 92% { background: var(--ink); color: var(--bg); } 100% { background: var(--ui-row); color: var(--ink); } }
+  @keyframes ptr-speed { 0% { translate: 30em 24em; } 30%, 38% { translate: 12.2em 12.3em; } 54%, 66% { translate: 33em 12.6em; } 100% { translate: 30em 24em; } }
+
+  /* hold every loop until its card has scrolled into view */
+  :global(.rise-armed [data-rise]:not(.is-in)) .scene *, :global(.rise-armed [data-rise]:not(.is-in)) .scene *::before { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
 </style>
